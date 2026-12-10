@@ -1,0 +1,447 @@
+package com.pocketpc.app;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.system.ErrnoException;
+import android.system.Os;
+
+import java.io.BufferedInputStream;
+import java.io.EOFException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.zip.GZIPInputStream;
+
+/**
+ * Extracts the bundled ARM64 Bionic Wine runtime and executes Wine commands.
+ */
+public final class WineRunner {
+
+    public interface OutputListener {
+        void onLog(String line);
+        void onFinished(int exitCode);
+    }
+
+    private static final String ASSET_TARBALL = "wine-arm64.tgz";
+    private static final String MARKER_NAME = ".extracted_ts";
+
+    private final Context appContext;
+    private final File wineRoot;
+    private final File prefixDir;
+    private final File homeDir;
+    private final File tmpDir;
+
+    public WineRunner(Context context) {
+        this.appContext = context.getApplicationContext();
+        File filesDir = appContext.getFilesDir();
+        this.wineRoot = new File(filesDir, "wine");
+        this.prefixDir = new File(filesDir, "wineprefix");
+        this.homeDir = new File(filesDir, "home");
+        this.tmpDir = new File(filesDir, "tmp");
+    }
+
+    public boolean isExtracted() {
+        File marker = new File(wineRoot, MARKER_NAME);
+        if (!marker.exists() || !getWineBinary().canExecute()) {
+            return false;
+        }
+        String expected = String.valueOf(getApkUpdateTime());
+        return expected.equals(readSmallFile(marker));
+    }
+
+    public File getWineBinary() {
+        return new File(wineRoot, "arm64-v8a/bin/wine");
+    }
+
+    public synchronized void ensureExtracted(OutputListener listener) throws IOException {
+        if (isExtracted()) {
+            return;
+        }
+        listener.onLog("Extracting Wine ARM64 runtime...");
+        deleteRecursive(wineRoot);
+        if (!wineRoot.mkdirs() && !wineRoot.isDirectory()) {
+            throw new IOException("Failed to create " + wineRoot);
+        }
+
+        try (InputStream raw = new BufferedInputStream(appContext.getAssets().open(ASSET_TARBALL), 65536);
+             GZIPInputStream gz = new GZIPInputStream(raw, 65536)) {
+            extractTar(gz, wineRoot, listener);
+        } catch (IOException | RuntimeException e) {
+            deleteRecursive(wineRoot);
+            throw e;
+        }
+
+        File marker = new File(wineRoot, MARKER_NAME);
+        try (FileOutputStream fos = new FileOutputStream(marker)) {
+            fos.write(String.valueOf(getApkUpdateTime()).getBytes(StandardCharsets.UTF_8));
+        }
+        listener.onLog("Wine extracted to: " + wineRoot.getAbsolutePath());
+    }
+
+    public void runWine(List<String> args, String wineDebug, OutputListener listener) {
+        try {
+            ensureExtracted(listener);
+        } catch (Exception e) {
+            listener.onLog("ERROR extracting Wine: " + e.getMessage());
+            listener.onFinished(-1);
+            return;
+        }
+
+        ensureDir(prefixDir);
+        ensureDir(homeDir);
+        ensureDir(tmpDir);
+
+        File binDir = new File(wineRoot, "arm64-v8a/bin");
+        File wineBin = new File(binDir, "wine");
+        File wineServer = new File(binDir, "wineserver");
+        File libDir = new File(wineRoot, "arm64-v8a/lib");
+        File unixDir = new File(libDir, "wine/aarch64-unix");
+        File peDir = new File(libDir, "wine/aarch64-windows");
+
+        List<String> command = new ArrayList<>();
+        command.add(wineBin.getAbsolutePath());
+        command.addAll(args);
+
+        listener.onLog("$ " + joinArgs(command));
+
+        File outLog = new File(tmpDir, "cmd_output_" + System.currentTimeMillis() + ".log");
+        ProcessBuilder pb = new ProcessBuilder(command);
+        pb.directory(homeDir);
+        pb.redirectErrorStream(true);
+        pb.redirectOutput(outLog);
+
+        Map<String, String> env = pb.environment();
+        env.put("HOME", homeDir.getAbsolutePath());
+        env.put("TMPDIR", tmpDir.getAbsolutePath());
+        env.put("WINEPREFIX", prefixDir.getAbsolutePath());
+        env.put("WINESERVER", wineServer.getAbsolutePath());
+        env.put("WINEDLLPATH", peDir.getAbsolutePath() + ":" + unixDir.getAbsolutePath());
+        env.put("LD_LIBRARY_PATH", unixDir.getAbsolutePath() + ":" + libDir.getAbsolutePath());
+        env.put("PATH", binDir.getAbsolutePath() + ":/system/bin:/vendor/bin");
+        env.put("LC_ALL", "en_US.UTF-8");
+        env.put("LANG", "en_US.UTF-8");
+        env.put("WINEDEBUG", (wineDebug == null || wineDebug.isEmpty()) ? "-all" : wineDebug);
+
+        try {
+            Process proc = pb.start();
+            final boolean[] done = {false};
+            Thread tailThread = new Thread(() -> tailLogFile(outLog, done, listener));
+            tailThread.start();
+
+            int code = proc.waitFor();
+            done[0] = true;
+            tailThread.join(1000);
+            outLog.delete();
+            listener.onFinished(code);
+        } catch (Exception e) {
+            outLog.delete();
+            listener.onLog("ERROR running Wine: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+            listener.onFinished(-1);
+        }
+    }
+
+    public void killServer(OutputListener listener) {
+        File wineServer = new File(wineRoot, "arm64-v8a/bin/wineserver");
+        if (!wineServer.canExecute()) {
+            listener.onLog("wineserver not extracted yet.");
+            listener.onFinished(0);
+            return;
+        }
+        try {
+            ProcessBuilder pb = new ProcessBuilder(wineServer.getAbsolutePath(), "-k");
+            pb.environment().put("WINEPREFIX", prefixDir.getAbsolutePath());
+            pb.environment().put("TMPDIR", tmpDir.getAbsolutePath());
+            pb.redirectErrorStream(true);
+            Process p = pb.start();
+            int code = p.waitFor();
+            listener.onLog("wineserver -k finished.");
+            listener.onFinished(code);
+        } catch (Exception e) {
+            listener.onLog("ERROR killing wineserver: " + e.getMessage());
+            listener.onFinished(-1);
+        }
+    }
+
+    private static void tailLogFile(File logFile, boolean[] done, OutputListener listener) {
+        long offset = 0;
+        StringBuilder partial = new StringBuilder();
+        byte[] buf = new byte[4096];
+        while (true) {
+            boolean readAny = false;
+            if (logFile.exists() && logFile.length() > offset) {
+                try (FileInputStream fis = new FileInputStream(logFile)) {
+                    long skipped = 0;
+                    while (skipped < offset) {
+                        long s = fis.skip(offset - skipped);
+                        if (s <= 0) break;
+                        skipped += s;
+                    }
+                    int n;
+                    while ((n = fis.read(buf)) > 0) {
+                        readAny = true;
+                        offset += n;
+                        partial.append(new String(buf, 0, n, StandardCharsets.UTF_8));
+                        int nl;
+                        while ((nl = partial.indexOf("\n")) >= 0) {
+                            String line = partial.substring(0, nl);
+                            if (line.endsWith("\r")) {
+                                line = line.substring(0, line.length() - 1);
+                            }
+                            listener.onLog(line);
+                            partial.delete(0, nl + 1);
+                        }
+                    }
+                } catch (IOException ignored) {
+                }
+            }
+            if (done[0] && !readAny) {
+                if (partial.length() > 0) {
+                    listener.onLog(partial.toString());
+                }
+                break;
+            }
+            try {
+                Thread.sleep(40);
+            } catch (InterruptedException e) {
+                break;
+            }
+        }
+    }
+
+    public void resetPrefix() {
+        File wineServer = new File(wineRoot, "arm64-v8a/bin/wineserver");
+        if (wineServer.canExecute()) {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(wineServer.getAbsolutePath(), "-k");
+                pb.environment().put("WINEPREFIX", prefixDir.getAbsolutePath());
+                pb.environment().put("TMPDIR", tmpDir.getAbsolutePath());
+                pb.start().waitFor();
+            } catch (Exception ignored) {
+            }
+        }
+        deleteRecursive(prefixDir);
+        deleteRecursive(tmpDir);
+    }
+
+    private static void extractTar(InputStream in, File destRoot, OutputListener listener) throws IOException {
+        byte[] header = new byte[512];
+        byte[] buf = new byte[65536];
+        int fileCount = 0;
+
+        while (true) {
+            int n = readUpTo(in, header, 512);
+            if (n == 0 || isZeroBlock(header)) {
+                break;
+            }
+            if (n < 512) {
+                throw new EOFException("Truncated tar header");
+            }
+
+            String name = parseTarString(header, 0, 100);
+            String prefix = parseTarString(header, 345, 155);
+            String fullName = prefix.isEmpty() ? name : (prefix + "/" + name);
+            fullName = sanitizeRelativePath(fullName);
+
+            int mode = (int) parseOctal(header, 100, 8);
+            long size = parseOctal(header, 124, 12);
+            byte typeFlag = header[156];
+            String linkName = parseTarString(header, 157, 100);
+
+            if (fullName.isEmpty()) {
+                skipTarPayload(in, size);
+                continue;
+            }
+
+            File outFile = new File(destRoot, fullName);
+            String canonicalDest = destRoot.getCanonicalPath();
+            if (!outFile.getCanonicalPath().startsWith(canonicalDest + File.separator)
+                    && !outFile.getCanonicalPath().equals(canonicalDest)) {
+                throw new IOException("Blocked unsafe tar path: " + fullName);
+            }
+
+            if (typeFlag == '5') {
+                ensureDir(outFile);
+                chmodSafe(outFile, mode);
+            } else if (typeFlag == '2') {
+                ensureParent(outFile);
+                outFile.delete();
+                try {
+                    Os.symlink(linkName, outFile.getAbsolutePath());
+                } catch (ErrnoException e) {
+                    throw new IOException("symlink failed for " + fullName + ": " + e.getMessage(), e);
+                }
+            } else if (typeFlag == '0' || typeFlag == 0) {
+                ensureParent(outFile);
+                try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                    long remaining = size;
+                    while (remaining > 0) {
+                        int chunk = (int) Math.min(buf.length, remaining);
+                        int read = readUpTo(in, buf, chunk);
+                        if (read <= 0) {
+                            throw new EOFException("Unexpected EOF inside " + fullName);
+                        }
+                        fos.write(buf, 0, read);
+                        remaining -= read;
+                    }
+                }
+                long pad = (512 - (size % 512)) % 512;
+                skipFully(in, pad);
+                chmodSafe(outFile, mode);
+                fileCount++;
+                if (fileCount % 250 == 0) {
+                    listener.onLog("Extracted " + fileCount + " files...");
+                }
+            } else {
+                skipTarPayload(in, size);
+            }
+        }
+        listener.onLog("Extracted " + fileCount + " files total.");
+    }
+
+    private static void skipTarPayload(InputStream in, long size) throws IOException {
+        long pad = (512 - (size % 512)) % 512;
+        skipFully(in, size + pad);
+    }
+
+    private static void skipFully(InputStream in, long bytes) throws IOException {
+        byte[] scratch = new byte[4096];
+        long remaining = bytes;
+        while (remaining > 0) {
+            int n = in.read(scratch, 0, (int) Math.min(scratch.length, remaining));
+            if (n < 0) {
+                throw new EOFException("Unexpected EOF while skipping");
+            }
+            remaining -= n;
+        }
+    }
+
+    private static int readUpTo(InputStream in, byte[] dst, int len) throws IOException {
+        int total = 0;
+        while (total < len) {
+            int n = in.read(dst, total, len - total);
+            if (n < 0) {
+                return total;
+            }
+            total += n;
+        }
+        return total;
+    }
+
+    private static boolean isZeroBlock(byte[] block) {
+        for (byte b : block) {
+            if (b != 0) return false;
+        }
+        return true;
+    }
+
+    private static String parseTarString(byte[] buf, int offset, int length) {
+        int end = offset;
+        int limit = offset + length;
+        while (end < limit && buf[end] != 0) {
+            end++;
+        }
+        return new String(buf, offset, end - offset, StandardCharsets.UTF_8);
+    }
+
+    private static long parseOctal(byte[] buf, int offset, int length) {
+        long val = 0;
+        int limit = offset + length;
+        for (int i = offset; i < limit; i++) {
+            byte b = buf[i];
+            if (b == 0 || b == ' ') {
+                if (val > 0) break;
+                continue;
+            }
+            if (b >= '0' && b <= '7') {
+                val = (val << 3) + (b - '0');
+            }
+        }
+        return val;
+    }
+
+    private static String sanitizeRelativePath(String path) {
+        String p = path;
+        while (p.startsWith("./")) p = p.substring(2);
+        while (p.startsWith("/")) p = p.substring(1);
+        while (p.endsWith("/")) p = p.substring(0, p.length() - 1);
+        return p.equals(".") ? "" : p;
+    }
+
+    private static void ensureParent(File f) throws IOException {
+        File parent = f.getParentFile();
+        if (parent != null) {
+            ensureDir(parent);
+        }
+    }
+
+    private static void ensureDir(File d) {
+        if (!d.isDirectory()) {
+            d.mkdirs();
+        }
+    }
+
+    private static void chmodSafe(File f, int mode) {
+        if (mode <= 0) return;
+        try {
+            Os.chmod(f.getAbsolutePath(), mode & 0777);
+        } catch (ErrnoException ignored) {
+        }
+    }
+
+    private static void deleteRecursive(File target) {
+        if (target == null) {
+            return;
+        }
+        try {
+            int mode = Os.lstat(target.getAbsolutePath()).st_mode;
+            boolean isDir = (mode & 0170000) == 0040000;
+            if (!isDir) {
+                target.delete();
+                return;
+            }
+        } catch (ErrnoException e) {
+            return;
+        }
+        File[] children = target.listFiles();
+        if (children != null) {
+            for (File child : children) {
+                deleteRecursive(child);
+            }
+        }
+        target.delete();
+    }
+
+    private long getApkUpdateTime() {
+        try {
+            return appContext.getPackageManager()
+                    .getPackageInfo(appContext.getPackageName(), 0).lastUpdateTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return 0L;
+        }
+    }
+
+    private static String readSmallFile(File f) {
+        try (FileInputStream fis = new FileInputStream(f)) {
+            byte[] data = new byte[64];
+            int n = fis.read(data);
+            return n > 0 ? new String(data, 0, n, StandardCharsets.UTF_8).trim() : "";
+        } catch (IOException e) {
+            return "";
+        }
+    }
+
+    private static String joinArgs(List<String> args) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < args.size(); i++) {
+            if (i > 0) sb.append(' ');
+            sb.append(args.get(i));
+        }
+        return sb.toString();
+    }
+}

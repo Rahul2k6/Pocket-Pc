@@ -1,0 +1,21 @@
+# External Wine source & archives (managed locally / via scripts)
+wine-master/
+wine-master.zip
+external/
+
+# Build outputs & toolchains
+build/
+out/
+dist/
+toolchains/
+app/src/main/assets/wine-arm64.tar.gz
+app/src/main/assets/wine-arm64.tgz
+*.apk
+*.aab
+*.log
+
+# Android / Gradle
+.gradle/
+local.properties
+.idea/
+*.iml
