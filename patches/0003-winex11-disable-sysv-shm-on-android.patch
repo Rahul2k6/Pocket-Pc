@@ -1,0 +1,11 @@
+--- a/dlls/winex11.drv/bitblt.c
++++ b/dlls/winex11.drv/bitblt.c
+@@ -1596,7 +1596,7 @@
+     return (struct x11drv_window_surface *)surface;
+ }
+ 
+-#ifdef HAVE_LIBXXSHM
++#if defined(HAVE_LIBXXSHM) && !defined(__ANDROID__)
+ static int xshm_error_handler( Display *display, XErrorEvent *event, void *arg )
+ {
+     return 1;  /* FIXME: should check event contents */

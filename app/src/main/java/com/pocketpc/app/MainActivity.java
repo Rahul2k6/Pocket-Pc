@@ -1,6 +1,7 @@
 package com.pocketpc.app;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -28,6 +29,8 @@ public class MainActivity extends Activity {
     private CheckBox debugCheck;
     private Button btnVersion;
     private Button btnCmdTest;
+    private Button btnWinecfg;
+    private Button btnWinemine;
     private Button btnRunCustom;
     private Button btnKill;
     private Button btnReset;
@@ -45,7 +48,7 @@ public class MainActivity extends Activity {
         root.setPadding(pad, pad, pad, pad);
 
         TextView title = new TextView(this);
-        title.setText("Pocket-Pc — Wine ARM64 Test Console");
+        title.setText("Pocket-Pc — Wine ARM64 + X11");
         title.setTextColor(Color.WHITE);
         title.setTextSize(18f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -60,6 +63,16 @@ public class MainActivity extends Activity {
         row1.addView(btnVersion, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         row1.addView(btnCmdTest, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         root.addView(row1);
+
+        LinearLayout rowGui = new LinearLayout(this);
+        rowGui.setOrientation(LinearLayout.HORIZONTAL);
+        rowGui.setPadding(0, 0, 0, dp(4));
+
+        btnWinecfg = makeButton("3. GUI: winecfg");
+        btnWinemine = makeButton("4. GUI: winemine");
+        rowGui.addView(btnWinecfg, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        rowGui.addView(btnWinemine, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        root.addView(rowGui);
 
         LinearLayout row2 = new LinearLayout(this);
         row2.setOrientation(LinearLayout.HORIZONTAL);
@@ -99,19 +112,21 @@ public class MainActivity extends Activity {
         logView.setTextColor(Color.parseColor("#D6F5D6"));
         logView.setPadding(dp(8), dp(8), dp(8), dp(8));
         logView.setTextIsSelectable(true);
-        logView.setText("Ready. Tap [1. wine --version] first.\n");
+        logView.setText("Ready. Try [3. GUI: winecfg] or [4. GUI: winemine]!\n");
         scrollView.addView(logView);
         root.addView(scrollView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         setContentView(root);
 
-        btnVersion.setOnClickListener(v -> executeWine(Arrays.asList("--version")));
-        btnCmdTest.setOnClickListener(v -> executeWine(Arrays.asList("cmd.exe", "/c", "echo Hello from Wine ARM64!")));
+        btnVersion.setOnClickListener(v -> executeWine(Arrays.asList("--version"), false));
+        btnCmdTest.setOnClickListener(v -> executeWine(Arrays.asList("cmd.exe", "/c", "echo Hello from Wine ARM64!"), false));
+        btnWinecfg.setOnClickListener(v -> launchGui("winecfg.exe"));
+        btnWinemine.setOnClickListener(v -> launchGui("winemine.exe"));
         btnRunCustom.setOnClickListener(v -> {
             String raw = commandInput.getText().toString().trim();
             if (!TextUtils.isEmpty(raw)) {
-                executeWine(Arrays.asList(raw.split("\\s+")));
+                executeWine(Arrays.asList(raw.split("\\s+")), false);
             }
         });
         btnKill.setOnClickListener(v -> {
@@ -137,10 +152,37 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void executeWine(List<String> args) {
+    private void launchGui(String program) {
         setBusy(true);
         String dbg = debugCheck.isChecked() ? "+err,+warn" : "-all";
-        executor.execute(() -> runner.runWine(args, dbg, new WineRunner.OutputListener() {
+        executor.execute(() -> {
+            WineRunner.OutputListener listener = new WineRunner.OutputListener() {
+                @Override
+                public void onLog(String line) { appendLog(line); }
+
+                @Override
+                public void onFinished(int exitCode) {
+                    appendLog("[GUI exit code " + exitCode + "]\n");
+                    runOnUiThread(() -> setBusy(false));
+                }
+            };
+            if (!runner.ensureX11Started(listener)) {
+                listener.onFinished(-1);
+                return;
+            }
+            runOnUiThread(() -> startActivity(new Intent(MainActivity.this, com.termux.x11.MainActivity.class)));
+            runner.runWine(
+                    Arrays.asList("explorer.exe", "/desktop=shell,1280x720", program),
+                    dbg,
+                    true,
+                    listener);
+        });
+    }
+
+    private void executeWine(List<String> args, boolean withX11) {
+        setBusy(true);
+        String dbg = debugCheck.isChecked() ? "+err,+warn" : "-all";
+        executor.execute(() -> runner.runWine(args, dbg, withX11, new WineRunner.OutputListener() {
             @Override
             public void onLog(String line) {
                 appendLog(line);
@@ -164,6 +206,8 @@ public class MainActivity extends Activity {
     private void setBusy(boolean busy) {
         btnVersion.setEnabled(!busy);
         btnCmdTest.setEnabled(!busy);
+        btnWinecfg.setEnabled(!busy);
+        btnWinemine.setEnabled(!busy);
         btnRunCustom.setEnabled(!busy);
         btnKill.setEnabled(!busy);
         btnReset.setEnabled(!busy);

@@ -25,8 +25,9 @@ if [[ ! -f "$TARBALL" && -f "$OLD_TARBALL" ]]; then
 fi
 
 NTDLL_SO="$ROOT_DIR/out/wine-android-arm64/arm64-v8a/lib/wine/aarch64-unix/ntdll.so"
+WINEX11_SO="$ROOT_DIR/out/wine-android-arm64/arm64-v8a/lib/wine/aarch64-unix/winex11.so"
 PKG_SCRIPT="$ROOT_DIR/scripts/package-wine.sh"
-if [[ ! -f "$TARBALL" || ( -f "$NTDLL_SO" && "$NTDLL_SO" -nt "$TARBALL" ) || "$PKG_SCRIPT" -nt "$TARBALL" ]]; then
+if [[ ! -f "$TARBALL" || ( -f "$NTDLL_SO" && "$NTDLL_SO" -nt "$TARBALL" ) || ( -f "$WINEX11_SO" && "$WINEX11_SO" -nt "$TARBALL" ) || "$PKG_SCRIPT" -nt "$TARBALL" ]]; then
     echo "=== Packaging updated Wine runtime ==="
     bash "$PKG_SCRIPT"
 fi

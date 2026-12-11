@@ -16,3 +16,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Pocket-Pc"
 include(":app")
+include(":lorie")
+project(":lorie").projectDir = file("external/termux-x11/lorie")
+include(":lorie-stub")
+project(":lorie-stub").projectDir = file("external/termux-x11/shell-loader/stub")

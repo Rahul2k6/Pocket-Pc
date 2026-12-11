@@ -1,9 +1,14 @@
 package com.pocketpc.app;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.LocalSocket;
+import android.net.LocalSocketAddress;
 import android.system.ErrnoException;
 import android.system.Os;
+
+import com.termux.x11.X11ServerService;
 
 import java.io.BufferedInputStream;
 import java.io.EOFException;
@@ -59,6 +64,74 @@ public final class WineRunner {
         return new File(wineRoot, "arm64-v8a/bin/wine");
     }
 
+    public File getTmpDir() {
+        return tmpDir;
+    }
+
+    public File getXkbDir() {
+        return new File(wineRoot, "share/X11/xkb");
+    }
+
+    public File getX11SocketFile() {
+        return new File(tmpDir, ".X11-unix/X0");
+    }
+
+    public boolean ensureX11Started(OutputListener listener) {
+        try {
+            ensureExtracted(listener);
+        } catch (Exception e) {
+            listener.onLog("ERROR extracting Wine/XKB: " + e.getMessage());
+            return false;
+        }
+        ensureDir(tmpDir);
+        File xkbDir = getXkbDir();
+        if (!xkbDir.isDirectory()) {
+            listener.onLog("ERROR: XKB directory missing: " + xkbDir.getAbsolutePath());
+            return false;
+        }
+
+        File sock = getX11SocketFile();
+        if (isX11SocketReachable(sock)) {
+            return true;
+        }
+        if (sock.exists()) {
+            sock.delete();
+        }
+
+        listener.onLog("Starting embedded X11 server (Xlorie)...");
+        Intent svc = new Intent(appContext, X11ServerService.class);
+        svc.putExtra(X11ServerService.EXTRA_TMPDIR, tmpDir.getAbsolutePath());
+        svc.putExtra(X11ServerService.EXTRA_XKB_DIR, xkbDir.getAbsolutePath());
+        appContext.startService(svc);
+
+        for (int i = 0; i < 50; i++) {
+            if (isX11SocketReachable(sock)) {
+                listener.onLog("X11 socket ready: " + sock.getAbsolutePath());
+                return true;
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                return false;
+            }
+        }
+        listener.onLog("ERROR: Timed out waiting for X11 socket: " + sock.getAbsolutePath());
+        return false;
+    }
+
+    private static boolean isX11SocketReachable(File sock) {
+        if (!sock.exists()) {
+            return false;
+        }
+        try (LocalSocket client = new LocalSocket()) {
+            client.connect(new LocalSocketAddress(
+                    sock.getAbsolutePath(), LocalSocketAddress.Namespace.FILESYSTEM));
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
     public synchronized void ensureExtracted(OutputListener listener) throws IOException {
         if (isExtracted()) {
             return;
@@ -84,13 +157,20 @@ public final class WineRunner {
         listener.onLog("Wine extracted to: " + wineRoot.getAbsolutePath());
     }
 
-    public void runWine(List<String> args, String wineDebug, OutputListener listener) {
-        try {
-            ensureExtracted(listener);
-        } catch (Exception e) {
-            listener.onLog("ERROR extracting Wine: " + e.getMessage());
-            listener.onFinished(-1);
-            return;
+    public void runWine(List<String> args, String wineDebug, boolean withX11, OutputListener listener) {
+        if (withX11) {
+            if (!ensureX11Started(listener)) {
+                listener.onFinished(-1);
+                return;
+            }
+        } else {
+            try {
+                ensureExtracted(listener);
+            } catch (Exception e) {
+                listener.onLog("ERROR extracting Wine: " + e.getMessage());
+                listener.onFinished(-1);
+                return;
+            }
         }
 
         ensureDir(prefixDir);
@@ -103,6 +183,7 @@ public final class WineRunner {
         File libDir = new File(wineRoot, "arm64-v8a/lib");
         File unixDir = new File(libDir, "wine/aarch64-unix");
         File peDir = new File(libDir, "wine/aarch64-windows");
+        File i386Dir = new File(libDir, "wine/i386-windows");
 
         List<String> command = new ArrayList<>();
         command.add(wineBin.getAbsolutePath());
@@ -119,14 +200,16 @@ public final class WineRunner {
         Map<String, String> env = pb.environment();
         env.put("HOME", homeDir.getAbsolutePath());
         env.put("TMPDIR", tmpDir.getAbsolutePath());
+        env.put("XDG_RUNTIME_DIR", tmpDir.getAbsolutePath());
         env.put("WINEPREFIX", prefixDir.getAbsolutePath());
         env.put("WINESERVER", wineServer.getAbsolutePath());
-        env.put("WINEDLLPATH", peDir.getAbsolutePath() + ":" + unixDir.getAbsolutePath());
+        env.put("WINEDLLPATH", peDir.getAbsolutePath() + ":" + i386Dir.getAbsolutePath() + ":" + unixDir.getAbsolutePath());
         env.put("LD_LIBRARY_PATH", unixDir.getAbsolutePath() + ":" + libDir.getAbsolutePath());
         env.put("PATH", binDir.getAbsolutePath() + ":/system/bin:/vendor/bin");
         env.put("LC_ALL", "en_US.UTF-8");
         env.put("LANG", "en_US.UTF-8");
         env.put("WINEDEBUG", (wineDebug == null || wineDebug.isEmpty()) ? "-all" : wineDebug);
+        env.put("DISPLAY", getX11SocketFile().getAbsolutePath());
 
         try {
             Process proc = pb.start();
@@ -226,7 +309,14 @@ public final class WineRunner {
             }
         }
         deleteRecursive(prefixDir);
-        deleteRecursive(tmpDir);
+        File[] tmpChildren = tmpDir.listFiles();
+        if (tmpChildren != null) {
+            for (File child : tmpChildren) {
+                if (!".X11-unix".equals(child.getName())) {
+                    deleteRecursive(child);
+                }
+            }
+        }
     }
 
     private static void extractTar(InputStream in, File destRoot, OutputListener listener) throws IOException {

@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name="com.termux.x11.LorieApp"
         android:allowBackup="false"
-        android:label="Pocket-Pc">
+        android:label="Pocket-Pc"
+        tools:replace="android:name,android:label">
 
         <activity
             android:name=".MainActivity"
@@ -14,6 +17,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Keep Termux:X11's display activity internal so Pocket-Pc stays the single launcher icon -->
+        <activity
+            android:name="com.termux.x11.MainActivity"
+            tools:node="merge">
+            <intent-filter tools:node="removeAll" />
+        </activity>
+
+        <service
+            android:name="com.termux.x11.X11ServerService"
+            android:exported="false"
+            android:process=":x11" />
 
     </application>
 
