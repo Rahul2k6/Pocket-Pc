@@ -15,6 +15,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import org.winehq.wine.WineActivity;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -43,14 +45,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         runner = new WineRunner(this);
         executor = Executors.newSingleThreadExecutor();
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.parseColor("#121316"));
-        int pad = dp(12);
-        root.setPadding(pad, pad, pad, pad);
+        int padding = dp(12);
+        root.setPadding(padding, padding, padding, padding);
 
         TextView title = new TextView(this);
         title.setText("Pocket-Pc — Wine ARM64 Test Console");
@@ -59,41 +62,40 @@ public class MainActivity extends Activity {
         title.setTypeface(Typeface.DEFAULT_BOLD);
         root.addView(title);
 
-        LinearLayout row1 = new LinearLayout(this);
-        row1.setOrientation(LinearLayout.HORIZONTAL);
-        row1.setPadding(0, dp(8), 0, dp(4));
+        LinearLayout testRow = new LinearLayout(this);
+        testRow.setOrientation(LinearLayout.HORIZONTAL);
+        testRow.setPadding(0, dp(8), 0, dp(4));
 
         btnVersion = makeButton("1. wine --version");
         btnCmdTest = makeButton("2. cmd echo test");
-        row1.addView(btnVersion, new LinearLayout.LayoutParams(
+        testRow.addView(btnVersion, new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        row1.addView(btnCmdTest, new LinearLayout.LayoutParams(
+        testRow.addView(btnCmdTest, new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        root.addView(row1);
+        root.addView(testRow);
 
         btnSelectExe = makeButton("Choose Windows EXE");
         root.addView(btnSelectExe);
 
-        LinearLayout row2 = new LinearLayout(this);
-        row2.setOrientation(LinearLayout.HORIZONTAL);
-        row2.setPadding(0, 0, 0, dp(8));
+        LinearLayout controlsRow = new LinearLayout(this);
+        controlsRow.setOrientation(LinearLayout.HORIZONTAL);
 
         debugCheck = new CheckBox(this);
         debugCheck.setText("WINEDEBUG=+err,+warn");
         debugCheck.setTextColor(Color.LTGRAY);
         btnKill = makeButton("Kill Server");
         btnReset = makeButton("Reset Prefix");
-        row2.addView(debugCheck, new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.4f));
-        row2.addView(btnKill, new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
-        row2.addView(btnReset, new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
-        root.addView(row2);
 
-        LinearLayout cmdRow = new LinearLayout(this);
-        cmdRow.setOrientation(LinearLayout.HORIZONTAL);
-        cmdRow.setPadding(0, 0, 0, dp(8));
+        controlsRow.addView(debugCheck, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.4f));
+        controlsRow.addView(btnKill, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
+        controlsRow.addView(btnReset, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
+        root.addView(controlsRow);
+
+        LinearLayout commandRow = new LinearLayout(this);
+        commandRow.setOrientation(LinearLayout.HORIZONTAL);
 
         commandInput = new EditText(this);
         commandInput.setHint("cmd.exe /c ver");
@@ -103,10 +105,10 @@ public class MainActivity extends Activity {
         commandInput.setSingleLine(true);
 
         btnRunCustom = makeButton("Run");
-        cmdRow.addView(commandInput, new LinearLayout.LayoutParams(
+        commandRow.addView(commandInput, new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        cmdRow.addView(btnRunCustom);
-        root.addView(cmdRow);
+        commandRow.addView(btnRunCustom);
+        root.addView(commandRow);
 
         scrollView = new ScrollView(this);
         scrollView.setBackgroundColor(Color.parseColor("#0B0C0E"));
@@ -125,19 +127,15 @@ public class MainActivity extends Activity {
 
         setContentView(root);
 
-        btnVersion.setOnClickListener(v ->
-                executeWine(Arrays.asList("--version")));
-
-        btnCmdTest.setOnClickListener(v ->
-                executeWine(Arrays.asList(
-                        "cmd.exe", "/c", "echo Hello from Wine ARM64!")));
-
+        btnVersion.setOnClickListener(v -> executeWine(Arrays.asList("--version")));
+        btnCmdTest.setOnClickListener(v -> executeWine(Arrays.asList(
+                "cmd.exe", "/c", "echo Hello from Wine ARM64!")));
         btnSelectExe.setOnClickListener(v -> openExePicker());
 
         btnRunCustom.setOnClickListener(v -> {
-            String raw = commandInput.getText().toString().trim();
-            if (!TextUtils.isEmpty(raw)) {
-                executeWine(Arrays.asList(raw.split("\\s+")));
+            String command = commandInput.getText().toString().trim();
+            if (!TextUtils.isEmpty(command)) {
+                executeWine(Arrays.asList(command.split("\\s+")));
             }
         });
 
@@ -178,20 +176,21 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode != REQUEST_PICK_EXE || resultCode != RESULT_OK
-                || data == null || data.getData() == null) {
+        if (requestCode != REQUEST_PICK_EXE) {
             return;
         }
 
-        Uri selectedFile = data.getData();
-        copyAndRunExe(selectedFile);
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+            setBusy(false);
+            return;
+        }
+
+        copyAndOpenExe(data.getData());
     }
 
-    private void copyAndRunExe(Uri selectedFile) {
+    private void copyAndOpenExe(Uri selectedFile) {
         setBusy(true);
         appendLog("Copying selected file into Pocket-Pc...");
-
-        String wineDebug = debugCheck.isChecked() ? "+err,+warn" : "-all";
 
         executor.execute(() -> {
             File homeDir = new File(getFilesDir(), "home");
@@ -218,8 +217,12 @@ public class MainActivity extends Activity {
                 }
 
                 appendLog("Copied to: " + exeFile.getAbsolutePath());
-                runWineWithListener(
-                        Arrays.asList(exeFile.getAbsolutePath()), wineDebug);
+
+                runOnUiThread(() -> {
+                    Intent intent = new Intent(MainActivity.this, WineActivity.class);
+                    intent.putExtra("cmdline", exeFile.getAbsolutePath());
+                    startActivity(intent);
+                });
             } catch (Exception e) {
                 appendLog("ERROR importing EXE: " + e.getMessage());
                 runOnUiThread(() -> setBusy(false));
@@ -230,22 +233,20 @@ public class MainActivity extends Activity {
     private void executeWine(List<String> args) {
         setBusy(true);
         String wineDebug = debugCheck.isChecked() ? "+err,+warn" : "-all";
-        runWineWithListener(args, wineDebug);
-    }
 
-    private void runWineWithListener(List<String> args, String wineDebug) {
-        runner.runWine(args, wineDebug, new WineRunner.OutputListener() {
-            @Override
-            public void onLog(String line) {
-                appendLog(line);
-            }
+        executor.execute(() -> runner.runWine(args, wineDebug,
+                new WineRunner.OutputListener() {
+                    @Override
+                    public void onLog(String line) {
+                        appendLog(line);
+                    }
 
-            @Override
-            public void onFinished(int exitCode) {
-                appendLog("[exit code " + exitCode + "]");
-                runOnUiThread(() -> setBusy(false));
-            }
-        });
+                    @Override
+                    public void onFinished(int exitCode) {
+                        appendLog("[exit code " + exitCode + "]");
+                        runOnUiThread(() -> setBusy(false));
+                    }
+                }));
     }
 
     private void appendLog(String line) {

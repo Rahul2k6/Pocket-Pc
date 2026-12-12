@@ -15,6 +15,13 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name="org.winehq.wine.WineActivity"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize"
+            android:screenOrientation="sensorLandscape" />
+
     </application>
 
 </manifest>
