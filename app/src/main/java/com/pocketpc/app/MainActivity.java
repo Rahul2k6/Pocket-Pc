@@ -1,8 +1,10 @@
 package com.pocketpc.app;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -13,12 +15,17 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
+
+    private static final int REQUEST_PICK_EXE = 1001;
 
     private WineRunner runner;
     private ExecutorService executor;
@@ -31,6 +38,7 @@ public class MainActivity extends Activity {
     private Button btnRunCustom;
     private Button btnKill;
     private Button btnReset;
+    private Button btnSelectExe;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,9 +65,14 @@ public class MainActivity extends Activity {
 
         btnVersion = makeButton("1. wine --version");
         btnCmdTest = makeButton("2. cmd echo test");
-        row1.addView(btnVersion, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        row1.addView(btnCmdTest, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        row1.addView(btnVersion, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        row1.addView(btnCmdTest, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         root.addView(row1);
+
+        btnSelectExe = makeButton("Choose Windows EXE");
+        root.addView(btnSelectExe);
 
         LinearLayout row2 = new LinearLayout(this);
         row2.setOrientation(LinearLayout.HORIZONTAL);
@@ -70,9 +83,12 @@ public class MainActivity extends Activity {
         debugCheck.setTextColor(Color.LTGRAY);
         btnKill = makeButton("Kill Server");
         btnReset = makeButton("Reset Prefix");
-        row2.addView(debugCheck, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.4f));
-        row2.addView(btnKill, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
-        row2.addView(btnReset, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
+        row2.addView(debugCheck, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.4f));
+        row2.addView(btnKill, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
+        row2.addView(btnReset, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
         root.addView(row2);
 
         LinearLayout cmdRow = new LinearLayout(this);
@@ -87,12 +103,14 @@ public class MainActivity extends Activity {
         commandInput.setSingleLine(true);
 
         btnRunCustom = makeButton("Run");
-        cmdRow.addView(commandInput, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        cmdRow.addView(commandInput, new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         cmdRow.addView(btnRunCustom);
         root.addView(cmdRow);
 
         scrollView = new ScrollView(this);
         scrollView.setBackgroundColor(Color.parseColor("#0B0C0E"));
+
         logView = new TextView(this);
         logView.setTypeface(Typeface.MONOSPACE);
         logView.setTextSize(12f);
@@ -100,33 +118,45 @@ public class MainActivity extends Activity {
         logView.setPadding(dp(8), dp(8), dp(8), dp(8));
         logView.setTextIsSelectable(true);
         logView.setText("Ready. Tap [1. wine --version] first.\n");
+
         scrollView.addView(logView);
         root.addView(scrollView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
         setContentView(root);
 
-        btnVersion.setOnClickListener(v -> executeWine(Arrays.asList("--version")));
-        btnCmdTest.setOnClickListener(v -> executeWine(Arrays.asList("cmd.exe", "/c", "echo Hello from Wine ARM64!")));
+        btnVersion.setOnClickListener(v ->
+                executeWine(Arrays.asList("--version")));
+
+        btnCmdTest.setOnClickListener(v ->
+                executeWine(Arrays.asList(
+                        "cmd.exe", "/c", "echo Hello from Wine ARM64!")));
+
+        btnSelectExe.setOnClickListener(v -> openExePicker());
+
         btnRunCustom.setOnClickListener(v -> {
             String raw = commandInput.getText().toString().trim();
             if (!TextUtils.isEmpty(raw)) {
                 executeWine(Arrays.asList(raw.split("\\s+")));
             }
         });
+
         btnKill.setOnClickListener(v -> {
             setBusy(true);
             executor.execute(() -> runner.killServer(new WineRunner.OutputListener() {
                 @Override
-                public void onLog(String line) { appendLog(line); }
+                public void onLog(String line) {
+                    appendLog(line);
+                }
 
                 @Override
                 public void onFinished(int exitCode) {
-                    appendLog("[wineserver -k exit " + exitCode + "]\n");
+                    appendLog("[wineserver -k exit " + exitCode + "]");
                     runOnUiThread(() -> setBusy(false));
                 }
             }));
         });
+
         btnReset.setOnClickListener(v -> {
             setBusy(true);
             executor.execute(() -> {
@@ -137,10 +167,74 @@ public class MainActivity extends Activity {
         });
     }
 
+    private void openExePicker() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*");
+        startActivityForResult(intent, REQUEST_PICK_EXE);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode != REQUEST_PICK_EXE || resultCode != RESULT_OK
+                || data == null || data.getData() == null) {
+            return;
+        }
+
+        Uri selectedFile = data.getData();
+        copyAndRunExe(selectedFile);
+    }
+
+    private void copyAndRunExe(Uri selectedFile) {
+        setBusy(true);
+        appendLog("Copying selected file into Pocket-Pc...");
+
+        String wineDebug = debugCheck.isChecked() ? "+err,+warn" : "-all";
+
+        executor.execute(() -> {
+            File homeDir = new File(getFilesDir(), "home");
+            File exeFile = new File(homeDir, "imported-app.exe");
+
+            try {
+                if (!homeDir.isDirectory() && !homeDir.mkdirs()) {
+                    throw new Exception("Could not create app home directory.");
+                }
+
+                InputStream input = getContentResolver().openInputStream(selectedFile);
+                if (input == null) {
+                    throw new Exception("Could not open the selected file.");
+                }
+
+                try (InputStream source = input;
+                     FileOutputStream destination = new FileOutputStream(exeFile)) {
+                    byte[] buffer = new byte[8192];
+                    int bytesRead;
+
+                    while ((bytesRead = source.read(buffer)) != -1) {
+                        destination.write(buffer, 0, bytesRead);
+                    }
+                }
+
+                appendLog("Copied to: " + exeFile.getAbsolutePath());
+                runWineWithListener(
+                        Arrays.asList(exeFile.getAbsolutePath()), wineDebug);
+            } catch (Exception e) {
+                appendLog("ERROR importing EXE: " + e.getMessage());
+                runOnUiThread(() -> setBusy(false));
+            }
+        });
+    }
+
     private void executeWine(List<String> args) {
         setBusy(true);
-        String dbg = debugCheck.isChecked() ? "+err,+warn" : "-all";
-        executor.execute(() -> runner.runWine(args, dbg, new WineRunner.OutputListener() {
+        String wineDebug = debugCheck.isChecked() ? "+err,+warn" : "-all";
+        runWineWithListener(args, wineDebug);
+    }
+
+    private void runWineWithListener(List<String> args, String wineDebug) {
+        runner.runWine(args, wineDebug, new WineRunner.OutputListener() {
             @Override
             public void onLog(String line) {
                 appendLog(line);
@@ -148,10 +242,10 @@ public class MainActivity extends Activity {
 
             @Override
             public void onFinished(int exitCode) {
-                appendLog("[exit code " + exitCode + "]\n");
+                appendLog("[exit code " + exitCode + "]");
                 runOnUiThread(() -> setBusy(false));
             }
-        }));
+        });
     }
 
     private void appendLog(String line) {
@@ -164,16 +258,17 @@ public class MainActivity extends Activity {
     private void setBusy(boolean busy) {
         btnVersion.setEnabled(!busy);
         btnCmdTest.setEnabled(!busy);
+        btnSelectExe.setEnabled(!busy);
         btnRunCustom.setEnabled(!busy);
         btnKill.setEnabled(!busy);
         btnReset.setEnabled(!busy);
     }
 
     private Button makeButton(String text) {
-        Button b = new Button(this);
-        b.setText(text);
-        b.setAllCaps(false);
-        return b;
+        Button button = new Button(this);
+        button.setText(text);
+        button.setAllCaps(false);
+        return button;
     }
 
     private int dp(int value) {

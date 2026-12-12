@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en-US" class="site-layout" itemscope itemtype="https://schema.org/WebPage">
+
+  <head prefix="og: http://ogp.me/ns#
+                
+                website: http://ogp.me/ns/website#
+                ">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradle by Develocity</title>
+    <link crossorigin href="//assets.gradle.com" rel="preconnect">
+    <style type="text/css">/*! normalize.css v8.0.0 | MIT License | github.com/necolas/normalize.css */
+    html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}img{border-style:none}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:1px dotted ButtonText}fieldset{padding:.35em .75em .625em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{vertical-align:baseline}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}details{display:block}summary{display:list-item}template{display:none}[hidden]{display:none}</style>
+    <link rel="stylesheet" href="https://gradle.org/assets/css/styles.css">
+    
+    
+    <link rel="stylesheet" href="https://gradle.org/assets/css/index.css">
+    
+    
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="https://gradle.org/assets/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="https://gradle.org/assets/icon/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="https://gradle.org/assets/icon/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="https://gradle.org/assets/manifest.json">
+    <link rel="mask-icon" href="https://gradle.org/assets/icon/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="https://gradle.org/assets/icon/favicon.ico">
+    <link rel="service-doc" href="https://docs.gradle.org/">
+    <link rel="describedby" type="text/plain" href="https://gradle.org/llms.txt">
+    <meta name="description" content="Accelerate developer productivity. Gradle helps teams build, automate and deliver better software, faster.">
+    
+    <meta name="apple-mobile-web-app-title" content="Gradle Build Tool">
+    <meta name="application-name" content="Gradle Build Tool">
+    <meta name="msapplication-config" content="https://gradle.org/con/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="google" content="nositelinkssearchbox">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@gradle">
+    <meta name="twitter:creator" content="@gradle">
+    <meta name="twitter:title" content="Gradle by Develocity">
+    <meta name="twitter:url" content="https://gradle.org/">
+    
+    <meta name="twitter:description" content="Accelerate developer productivity. Gradle helps teams build, automate and deliver better software, faster.">
+    
+    <meta name="twitter:image" content="https://gradle.org/assets/images/gradle-400x400.png ">
+    <meta property="og:description" content="Accelerate developer productivity. Gradle helps teams build, automate and deliver better software, faster.">
+    <meta property="og:image" content="https://gradle.org/assets/images/gradle-400x400.png">
+    <meta property="og:image:secure_url" content="https://gradle.org/assets/images/gradle-400x400.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:site_name" content="Gradle">
+    <meta property="fb:app_id" content="1986896958304057">
+    <meta property="og:title" content="Gradle by Develocity">
+    
+    
+    <meta property="og:type" content="website">
+    
+    
+    
+    <meta property="og:url" content="https://gradle.org/">
+    
+    <!-- Events popup -->
+    <script src="https://gradle.org/assets/js/events.js" defer></script>
+    
+    
+    <!-- Google Tag Manager -->
+    <link rel="stylesheet" href="https://gradle.org/assets/css/cookie-consent-banner.css">
+    <script id="bt-google-tag-manager-injector" src="https://gradle.org/assets/js/google-tag-analytics.js" 
+        promo_location="dotorg-site">
+    </script> 
+    <!-- End Google Tag Manager -->
+    <!-- Fathom - beautiful, simple website analytics -->
+    <script src="https://cdn.usefathom.com/script.js" data-site="ULMNNWXO" defer></script>
+    <script src="https://gradle.org/assets/js/develocity-link-tracking.js" defer></script>
+    <!-- / Fathom -->
+
+
+
+  </head>
+
+  <body class="site-layout__layout">
+    
+    
+  <!-- CSS is in _notification.scss, JavaScript is in events.js -->
+  <div class="notification" id="close-notification">
+    <span class="notification__text">Not on the latest Gradle? The Gradle Security Subscription covers older versions under SLA.
+<a promo_location="News Banner" href="https://gradle.org/security-subscription">Learn more →</a>
+</span>
+    <a id="notification-close" class="notification__close" aria-label="Close banner"
+        href="#close-notification"><img src="https://gradle.org/assets/icon/close.svg" alt=""></a>
+  </div>
+
+
+
+    
+      <header class="site-layout__header site-header" itemscope itemtype="https://schema.org/WPHeader">
+  <nav class="site-header__navigation" aria-label="Primary" itemscope itemtype="https://schema.org/SiteNavigationElement">
+    <div class="site-header__navigation-header">
+      <a class="logo logo--by-develocity" href="https://gradle.org/" aria-label="Gradle by Develocity home"><svg xmlns="http://www.w3.org/2000/svg" width="385" height="47" viewBox="0 0 385 47" fill="none">
+<g transform="scale(0.219780)">
+<defs>
+    <linearGradient id="gbd-gradient" x1="31.8" y1="-96.3" x2="205.2" y2="140.3" gradientTransform="translate(0 73)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#209bc4"></stop>
+      <stop offset="1" stop-color="#4dc9c0"></stop>
+    </linearGradient>
+  </defs>
+  <path fill="#0A0C0D" d="M764,182h-25.6V37.4h25.6v144.6Z"></path>
+  <path fill="#0A0C0D" d="M693.6,37.4h25.6v93.3c0,28.2-23,51.3-51.3,51.3s-51.5-23-51.5-51.3,23.2-51.7,45.8-51.7,23,4.4,31.2,13.2v-54.9h0ZM667.9,158.6c14,0,25.6-12.4,25.6-27.8s-11.6-28-25.6-28-25.8,12.4-25.8,28,11.6,27.8,25.8,27.8Z"></path>
+  <path fill="#0A0C0D" d="M601.9,130.3v43.9c0,4.2-3.4,7.6-7.6,7.6s-4.4-1.2-5.8-3l-10.2-12.8c-8.2,10.4-20.6,15.8-33.2,15.8-22.6,0-45.9-17-45.9-51.7s23-51.3,51.5-51.3,51.3,22.8,51.3,51.5h0ZM576.2,130.3v-.2c0-15.4-11.6-28-25.6-28s-25.8,12.6-25.8,28,11.6,28,25.8,28,25.4-12.4,25.6-27.8Z"></path>
+  <path fill="#0A0C0D" d="M461,92.7c8-8.8,19.2-13.4,30.6-13.6v23.8c-18.4,0-29.4,7.4-29.4,23.8v55.3h-25.6v-95.1c0-4.2,3.6-7.8,7.8-7.8s4.2.8,5.8,2.4l10.8,11.2h0Z"></path>
+  <path fill="#0A0C0D" d="M343,105.1h76.9v3.4c0,49.9-32.6,73.3-65.8,73.3s-70.2-25.4-70.2-72.1,34.6-72.3,69.4-72.3,56.6,16.7,66.6,52.9h-28.6c-8.2-18.7-24.1-27.8-39.6-27.8s-40.7,16.3-40.7,47.1,22.9,46.7,44.7,46.7,31.6-8.9,36.6-27.8h-49.3v-23.6h0Z"></path>
+  <path fill="#0A0C0D" d="M857,145.1c-4.6,8.4-13.9,12.7-23.2,12.7s-24-7-26.4-21.8h75.3v-3c-1-36.6-26-53.9-50.9-53.9s-50.5,17.8-50.5,51.3,26.8,51.7,53.1,51.7,37.8-9.5,46-29.3l-23.4-7.6h0ZM832.4,102.1c9.2,0,18.4,5,22.4,14.8h-45.2c4.4-9.8,13.6-14.8,22.8-14.8Z"></path>
+  <path class="st0" fill="url(#gbd-gradient)" d="M234.5,11.6c-15-15-39.2-15.4-54.6-.9-.7.7-1.2,1.6-1.2,2.7,0,1,.4,2,1.1,2.7l5,4.9c1.3,1.3,3.4,1.5,4.9.3,3.9-2.9,8.6-4.5,13.5-4.5,12.4,0,22.5,10.1,22.5,22.5s-2.4,11.7-6.6,15.9c-31.1,31.3-72.9-56.1-167.4-11.2-6.4,3-9.2,10.6-6.2,17,.2.3.3.7.5,1l16.2,28c3.5,6.1,11.2,8.2,17.4,4.8l.4-.2-.3.2,7.2-4c8-5,15.6-10.6,22.7-16.8,1.4-1.3,3.6-1.4,5.2-.2,1.6,1.3,1.8,3.6.5,5.2-.2.2-.3.4-.5.5-7.4,6.6-15.3,12.6-23.7,17.8h-.3c0,.1-7.2,4.1-7.2,4.1-3,1.7-6.4,2.6-9.9,2.6-7.3,0-14.1-3.9-17.8-10.2l-15.4-26.4C10.9,88.3-7,128.3,2.6,178.9c.3,1.8,1.9,3,3.7,3h17.4c1.9,0,3.6-1.3,3.8-3.3,1.8-14,14.7-23.9,28.7-22.1,11.5,1.5,20.6,10.6,22.1,22.1.2,1.8,1.8,3.2,3.6,3.3h17c1.9,0,3.5-1.4,3.7-3.3,1.8-14,14.6-23.9,28.6-22.1,11.6,1.5,20.7,10.6,22.2,22.1.2,1.9,1.8,3.3,3.7,3.3h16.8c2,0,3.7-1.6,3.7-3.7.4-23.7,6.8-50.9,25-64.5,63-47.1,46.4-87.6,31.8-102.2h0ZM170.2,82.9h0s-12-6.1-12-6.1c0-4.2,3.4-7.6,7.5-7.6,4.2,0,7.6,3.3,7.6,7.5,0,2.4-1.1,4.7-3.1,6.1Z"></path>
+</g>
+<g transform="translate(204 19) scale(0.225806)">
+<path d="M116.455 26.7818H134.605L111.505 81.7416C100.589 109.031 87.0074 118.424 65.4297 118.424V103.319C79.011 103.319 86.7536 97.9883 92.973 83.6455L66.9528 26.7818H84.9766L101.858 62.1947L116.455 26.7818Z" fill="black"/>
+<path d="M16.2468 34.7782C21.4508 29.1934 28.6857 26.401 36.0475 26.401C50.3904 26.401 65.114 37.1899 65.114 59.1484C65.114 77.0452 50.5173 91.6419 32.6205 91.6419C14.5967 91.6419 0 77.0452 0 59.1484V0H16.2468V34.7782ZM32.6205 76.7914C41.5054 76.7914 48.8672 68.9218 48.8672 59.1484C48.8672 49.248 41.5054 41.3785 32.6205 41.3785C23.6086 41.3785 16.3737 49.248 16.2468 59.0215V59.1484C16.2468 68.9218 23.6086 76.7914 32.6205 76.7914Z" fill="black"/>
+<g clip-path="url(#gbd-clip)">
+<path d="M333.075 2.50008H320.281V15.2704H333.075V2.50008Z" fill="#0A0C0D"/>
+<path d="M450.317 27.514H437.523V40.1965H450.317V27.514Z" fill="#0A0C0D"/>
+<path d="M437.606 40.1964H424.812V80.391H437.606V40.1964Z" fill="#0A0C0D"/>
+<path d="M761.849 110.992H749.055V123.762H761.849V110.992Z" fill="#0A0C0D"/>
+<path d="M787.44 98.2215H761.852V110.992H787.44V98.2215Z" fill="#0A0C0D"/>
+<path d="M687.661 2.61981H674.867V15.3901H687.661V2.61981Z" fill="#0A0C0D"/>
+<path d="M307.583 34.0986C305.296 31.7121 302.625 29.8126 299.571 28.3839C296.54 26.9472 293.182 26.2289 289.479 26.2289C285.193 26.2289 281.395 27.051 278.029 28.6952C274.638 30.3313 271.816 32.4624 269.505 35.0723C267.218 37.7142 265.475 40.6114 264.267 43.812C263.092 47.0205 262.5 50.2211 262.5 53.4217V64.7234C262.5 67.924 263.092 71.1245 264.267 74.3331C265.475 77.5097 267.226 80.4309 269.505 83.0408C271.816 85.6827 274.638 87.8057 278.029 89.4419C281.395 91.0861 285.193 91.9082 289.479 91.9082C292.846 91.9082 296.076 91.1579 299.203 89.6973C302.337 88.2128 305.112 86.2893 307.575 83.9028L308.406 91.9002H320.281V15.3422H307.575V34.0986H307.583ZM307.583 65.4657C307.583 67.1817 307.199 68.9216 306.431 70.6855C305.632 72.4574 304.528 74.0457 303.097 75.4824C301.658 76.9111 299.938 78.0684 297.931 78.9463C295.908 79.7844 293.725 80.2234 291.334 80.2234C288.608 80.2234 286.249 79.7604 284.25 78.8107C282.227 77.8609 280.548 76.6397 279.196 75.1152C277.837 73.6067 276.837 71.9147 276.19 70.071C275.526 68.2273 275.19 66.4314 275.19 64.7154V53.4137C275.19 51.6737 275.526 49.9098 276.19 48.0581C276.837 46.2144 277.837 44.5224 279.196 43.0059C280.556 41.4974 282.227 40.2443 284.25 39.2706C286.249 38.2729 288.616 37.786 291.334 37.786C293.725 37.786 295.9 38.2729 297.931 39.2706C299.938 40.2443 301.658 41.4974 303.097 43.0059C304.528 44.5224 305.64 46.2144 306.431 48.0581C307.199 49.9019 307.583 51.6737 307.583 53.4137V65.4577V65.4657Z" fill="#0A0C0D"/>
+<path d="M386.415 46.5975C385.903 44.4186 385.08 42.3115 383.952 40.3161C382.793 38.2968 381.145 36.2616 379.026 34.2103C376.46 31.8319 373.509 29.9562 370.143 28.5515C366.776 27.1707 363.234 26.4763 359.539 26.4763H357.46C353.167 26.4763 349.32 27.2984 345.85 28.9426C342.412 30.5788 339.485 32.7098 337.126 35.3198C334.735 37.9616 332.888 40.8589 331.585 44.0594C330.249 47.268 329.602 50.4685 329.602 53.6691V64.9708C329.602 68.1714 330.217 71.372 331.449 74.5805C332.68 77.7571 334.447 80.6464 336.742 83.2404C339.053 85.8264 341.876 87.9015 345.234 89.5218C348.625 91.1101 352.423 91.9082 356.709 91.9082H360.275C363.977 91.9082 367.408 91.3176 370.622 90.1363C373.837 88.9311 376.659 87.3428 379.066 85.3475C381.481 83.3282 383.384 81.0215 384.744 78.3797C386.103 75.7617 386.767 73.0481 386.767 70.2785H374.181C374.181 71.9945 373.749 73.487 372.845 74.7641C371.926 76.0172 370.766 77.0947 369.335 77.9646C367.896 78.8107 366.232 79.4572 364.329 79.8642C362.45 80.2792 360.531 80.4788 358.548 80.4788C355.829 80.4788 353.47 80.0159 351.463 79.0661C349.44 78.1163 347.761 76.8951 346.402 75.3707C345.042 73.8622 344.011 72.1701 343.323 70.3264C342.635 68.4827 342.268 66.6868 342.268 64.9708V62.768H387.374V61.0519C387.374 58.3303 387.326 55.8002 387.246 53.4137C387.167 51.0272 386.887 48.7525 386.399 46.6055L386.415 46.5975ZM342.412 52.1846C342.563 50.5404 343.075 48.8802 343.955 47.2121C344.826 45.52 345.978 44.0036 347.465 42.6547C348.936 41.2979 350.68 40.1884 352.703 39.3264C354.702 38.4804 356.941 38.0494 359.404 38.0494C361.459 38.0494 363.434 38.3767 365.337 39.0232C367.216 39.6856 368.887 40.6354 370.318 41.8645C371.758 43.0937 372.909 44.5782 373.789 46.3501C374.636 48.114 375.068 50.0615 375.068 52.1925H342.412V52.1846Z" fill="#0A0C0D"/>
+<path d="M419.761 79.1779L419.449 78.4117L400.81 27.514H388L411.389 88.7237L412.596 91.9003H424.847V80.399H420.265L419.761 79.1779Z" fill="#0A0C0D"/>
+<path d="M508.641 46.5975C508.154 44.4186 507.33 42.3115 506.171 40.3161C505.019 38.2968 503.372 36.2616 501.245 34.2103C498.702 31.8319 495.759 29.9562 492.369 28.5515C489.003 27.1707 485.484 26.4763 481.79 26.4763H479.687C475.425 26.4763 471.547 27.2984 468.108 28.9426C464.646 30.5788 461.743 32.7098 459.353 35.3198C456.962 37.9616 455.115 40.8589 453.803 44.0594C452.492 47.268 451.828 50.4685 451.828 53.6691V64.9708C451.828 68.1714 452.444 71.372 453.675 74.5805C454.907 77.7571 456.674 80.6464 458.985 83.2404C461.272 85.8264 464.126 87.9015 467.485 89.5218C470.851 91.1101 474.673 91.9082 478.927 91.9082H482.502C486.196 91.9082 489.658 91.3176 492.873 90.1363C496.079 88.9311 498.878 87.3428 501.317 85.3475C503.732 83.3282 505.611 81.0215 506.962 78.3797C508.322 75.7617 509.017 73.0481 509.017 70.2785H496.439C496.439 71.9945 495.975 73.487 495.08 74.7641C494.184 76.0172 493.001 77.0947 491.569 77.9646C490.13 78.8107 488.467 79.4572 486.588 79.8642C484.685 80.2792 482.766 80.4788 480.783 80.4788C478.088 80.4788 475.729 80.0159 473.698 79.0661C471.691 78.1163 469.996 76.8951 468.636 75.3707C467.301 73.8622 466.277 72.1701 465.558 70.3264C464.87 68.4827 464.534 66.6868 464.534 64.9708V62.768H509.617V61.0519C509.617 58.3303 509.593 55.8002 509.521 53.4137C509.417 51.0272 509.129 48.7525 508.641 46.6055V46.5975ZM464.638 52.1846C464.814 50.5404 465.326 48.8802 466.181 47.2121C467.053 45.52 468.236 44.0036 469.692 42.6547C471.179 41.2979 472.93 40.1884 474.929 39.3264C476.96 38.4804 479.183 38.0494 481.654 38.0494C483.709 38.0494 485.684 38.3767 487.555 39.0232C489.458 39.6856 491.122 40.6354 492.561 41.8645C493.992 43.0937 495.128 44.5782 495.999 46.3501C496.871 48.114 497.279 50.0615 497.279 52.1925H464.622L464.638 52.1846Z" fill="#0A0C0D"/>
+<path d="M594.454 35.3198C592.063 32.7018 589.145 30.5788 585.706 28.9426C582.236 27.2984 578.39 26.4763 574.128 26.4763H569.554C565.292 26.4763 561.422 27.2984 557.975 28.9426C554.505 30.5788 551.602 32.7098 549.228 35.3198C546.837 37.9616 544.99 40.8589 543.678 44.0594C542.367 47.268 541.703 50.4685 541.703 53.6691V64.9708C541.703 68.1714 542.311 71.372 543.542 74.5805C544.782 77.7571 546.549 80.6464 548.86 83.2404C551.147 85.8264 553.969 87.9015 557.352 89.5218C560.71 91.1101 564.54 91.9082 568.802 91.9082H574.84C579.118 91.9082 582.948 91.1101 586.314 89.5218C589.681 87.9095 592.503 85.8343 594.806 83.2404C597.117 80.6544 598.86 77.7571 600.092 74.5805C601.331 71.372 601.939 68.1714 601.939 64.9708V53.6691C601.939 50.4685 601.299 47.268 599.988 44.0594C598.652 40.8589 596.805 37.9616 594.438 35.3198H594.454ZM589.273 64.9708C589.273 67.5089 588.785 69.7597 587.785 71.6832C586.818 73.5988 585.507 75.219 583.859 76.528C582.212 77.8609 580.349 78.8346 578.246 79.4971C576.167 80.1436 574.008 80.4788 571.777 80.4788C569.546 80.4788 567.435 80.1436 565.38 79.4971C563.333 78.8346 561.478 77.8609 559.839 76.528C558.191 75.219 556.88 73.6068 555.88 71.6832C554.905 69.7597 554.417 67.5089 554.417 64.9708V53.6691C554.417 51.2108 554.873 49.0079 555.824 47.0844C556.752 45.1609 558.007 43.5167 559.575 42.1678C561.142 40.811 562.989 39.7814 565.116 39.095C567.251 38.4006 569.482 38.0414 571.769 38.0414C574.056 38.0414 576.159 38.3687 578.238 39.0152C580.341 39.6776 582.212 40.6514 583.851 41.9124C585.499 43.1895 586.81 44.8017 587.777 46.7811C588.777 48.7525 589.265 51.0272 589.265 53.6691V64.9708H589.273Z" fill="#0A0C0D"/>
+<path d="M653.082 74.0857C652.258 75.4905 651.178 76.6079 649.827 77.5337C648.46 78.4197 646.892 79.1061 645.157 79.6009C643.382 80.0878 641.567 80.3432 639.664 80.3432C637.617 80.3432 635.586 80.0399 633.547 79.4253C631.548 78.8187 629.749 77.8689 628.133 76.6238C626.542 75.3468 625.263 73.7425 624.255 71.7791C623.28 69.8157 622.792 67.501 622.792 64.7953V53.6772C622.792 50.9794 623.28 48.6568 624.255 46.6934C625.255 44.73 626.542 43.1496 628.133 41.9285C629.749 40.7073 631.548 39.7815 633.547 39.1749C635.586 38.5603 637.609 38.257 639.664 38.257C641.567 38.257 643.366 38.4885 645.085 38.9993C646.805 39.4862 648.364 40.1726 649.707 41.0665C651.066 41.9604 652.17 43.0778 652.994 44.4347C653.785 45.7915 654.201 47.316 654.201 49.024H666.907C666.907 45.129 666.187 41.7369 664.748 38.8796C663.317 36.0222 661.358 33.6757 658.895 31.8399C656.424 30.0042 653.577 28.6474 650.323 27.7854C647.084 26.9393 643.646 26.5083 640.048 26.5083C636.449 26.5083 632.707 27.0431 629.133 28.0887C625.566 29.1502 622.36 30.7864 619.513 32.9813C616.683 35.2001 614.404 38.0016 612.685 41.4496C610.965 44.8657 610.094 48.9442 610.094 53.6852V64.8033C610.094 69.4725 610.973 73.4951 612.741 76.9431C614.516 80.3591 616.827 83.1686 619.641 85.3795C622.488 87.5744 625.678 89.2026 629.269 90.2721C632.835 91.3177 636.457 91.8524 640.152 91.8524C643.846 91.8524 647.212 91.4214 650.443 90.5754C653.681 89.7054 656.56 88.3566 659.015 86.5208C661.486 84.6851 663.429 82.3625 664.876 79.561C666.307 76.7276 667.027 73.3674 667.027 69.4645H654.321C654.321 71.1725 653.913 72.7289 653.09 74.1017L653.082 74.0857Z" fill="#0A0C0D"/>
+<path d="M687.628 27.514H674.922V91.8285H687.628V27.514Z" fill="#0A0C0D"/>
+<path d="M787.52 98.2216H800.218V27.514H787.536V61.6985C787.536 63.4225 787.152 65.2103 786.361 67.062C785.593 68.9058 784.49 70.5978 783.042 72.1063C781.603 73.6148 779.892 74.8759 777.853 75.8496C775.854 76.8473 773.647 77.3342 771.264 77.3342C768.569 77.3342 766.202 76.8473 764.179 75.8496C762.18 74.8759 760.477 73.6148 759.15 72.1063C757.79 70.5978 756.791 68.9058 756.111 67.062C755.447 65.2183 755.143 63.4225 755.143 61.6985V27.514H742.438V61.6985C742.438 64.907 743.029 68.1076 744.237 71.3082C745.412 74.4848 747.163 77.414 749.474 80.0239C751.761 82.6658 754.608 84.7888 757.966 86.425C761.333 88.0692 765.155 88.8833 769.417 88.8833C773.119 88.8833 776.501 88.165 779.532 86.7363C782.555 85.2996 785.225 83.3522 787.536 80.8939V93.1933C787.536 93.4407 787.536 93.6802 787.52 93.9196V96.9047" fill="#0A0C0D"/>
+<path d="M719.329 38.1931V69.4484C719.329 73.4471 720.121 76.1449 721.696 77.4937C723.088 78.7229 725.239 79.3933 728.157 79.5051H734.994V91.8843H730.748L724.279 91.8923C718.274 91.5411 713.932 89.7453 711.213 86.4729C708.167 82.8333 706.647 77.2383 706.647 69.6879V38.1931H695.477V30.5389C697.06 30.4431 698.651 30.1797 700.234 29.7886C702.289 29.2539 704.136 28.2961 705.72 26.9472C707.311 25.5824 708.622 23.7387 709.598 21.3523C710.605 18.9658 711.093 15.9728 711.093 12.3651H719.329V27.498H734.994V38.1931H719.329Z" fill="#0A0C0D"/>
+<path d="M531.552 2.50003H518.758V91.8922H531.552V2.50003Z" fill="#0A0C0D"/>
+<path d="M205.23 47.252L186.087 47.2041L186.039 66.3116L205.182 66.3595L205.23 47.252Z" fill="#2CA7BE"/>
+<path d="M157.852 39.8773C208.732 21.2087 241.428 21.6556 214.937 91.9083C253.894 27.3464 287.918 -42.2438 157.852 39.8773Z" fill="#2CA7BE"/>
+</g>
+<defs>
+<clipPath id="gbd-clip">
+<rect width="642.378" height="121.262" fill="white" transform="translate(157.852 2.5)"/>
+</clipPath>
+</defs>
+</g>
+</svg>
+</a>
+      <button type="button" class="site-header__navigation-button hamburger" aria-expanded="false" aria-controls="site-navigation" aria-label="Menu">
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+      </button>
+    </div>
+
+    <div id="site-navigation" class="site-header__navigation-collapsible site-header__navigation-collapsible--collapse">
+    
+    <ul class="site-header__navigation-items">
+    
+        
+
+        
+        <li class="site-header__navigation-item site-header__menu-section">
+          <button type="button" class="site-header__navigation-link site-header__menu-button"
+              aria-expanded="false" aria-controls="build-menu">
+            Build Tool <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+
+          </button>
+          
+          <div id="build-menu" class="site-header__menu" hidden>
+            <span class="site-header__menu-heading">Gradle Build Tool</span>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/features" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M17.5 14v7"></path><path d="M14 17.5h7"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Features</span>
+                <span>What Gradle does, from incremental builds to the build cache.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/releases" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Releases</span>
+                <span>Every Gradle version, with release notes and downloads.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/whats-new/gradle-9" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">What's new in Gradle 9</span>
+                <span>What changed in the Gradle 9 line.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/maven-and-gradle" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4"></path><path d="M3 8h13"></path><path d="M17 12l4 4-4 4"></path><path d="M21 16H8"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Gradle vs Maven</span>
+                <span>How the two build tools compare.</span>
+              </span>
+            </a>
+            
+            
+            <div class="site-header__menu-footer">
+              
+                
+              <a promo_location="Nav Bar Submenu Link" href="https://gradle.org/releases">Get Gradle 9.9.4 →</a>
+              
+            </div>
+            
+          </div>
+          
+        </li>
+        
+    
+        
+
+        
+        <li class="site-header__navigation-item" itemprop="name">
+          <a class="site-header__navigation-link" promo_location="Nav Bar Icon" href="https://docs.gradle.org/" itemprop="url">Docs</a>
+        </li>
+        
+    
+        
+
+        
+        <li class="site-header__navigation-item site-header__menu-section">
+          <button type="button" class="site-header__navigation-link site-header__menu-button"
+              aria-expanded="false" aria-controls="community-menu">
+            Community <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+
+          </button>
+          
+          <div id="community-menu" class="site-header__menu" hidden>
+            <span class="site-header__menu-heading">Community</span>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/help" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 4.3"></path><path d="M12 17.6h.01"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Get Help</span>
+                <span>Search the docs, debug your build, or report a bug.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/slack-invite" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 9h8"></path><path d="M8 13h5"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Community Slack</span>
+                <span>Chat with Gradle users and maintainers.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://discuss.gradle.org/" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 21v-1a6 6 0 0 1 12 0v1"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M22 21v-1a6 6 0 0 0-4-5.6"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Community Forums</span>
+                <span>Ask questions and search past answers.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/fellowship" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.2 13.8L7 22l5-3 5 3-1.2-8.2"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Gradle Fellowship</span>
+                <span>Community experts recognized for helping Gradle users.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://github.com/gradle/gradle" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">GitHub</span>
+                <span>Report issues, follow development and contribute.</span>
+              </span>
+            </a>
+            
+            
+          </div>
+          
+        </li>
+        
+    
+        
+
+        
+        <li class="site-header__navigation-item site-header__menu-section">
+          <button type="button" class="site-header__navigation-link site-header__menu-button"
+              aria-expanded="false" aria-controls="security-menu">
+            Security <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+
+          </button>
+          
+          <div id="security-menu" class="site-header__menu" hidden>
+            <span class="site-header__menu-heading">Security</span>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://docs.gradle.org/current/userguide/security.html" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"></path><rect x="9.5" y="9" width="6" height="5" rx="1"></rect><path d="M10.5 9V7.5a2 2 0 0 1 4 0V9"></path></svg>
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Securing Gradle</span>
+                <span>How to harden your builds and protect your supply chain.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://github.com/gradle/gradle/security/advisories" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Security Advisories</span>
+                <span>Published vulnerabilities and the Gradle versions that fix them.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://gradle.org/security-subscription" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Security Subscription</span>
+                <span>Security fixes under SLA for Gradle versions past open-source end of life.</span>
+              </span>
+            </a>
+            
+            
+          </div>
+          
+        </li>
+        
+    
+        
+
+        
+        <li class="site-header__navigation-item site-header__menu-section">
+          <button type="button" class="site-header__navigation-link site-header__menu-button"
+              aria-expanded="false" aria-controls="resources-menu">
+            Resources <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+
+          </button>
+          
+          <div id="resources-menu" class="site-header__menu site-header__menu--right" hidden>
+            <span class="site-header__menu-heading">Resources</span>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://blog.gradle.org" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Blog</span>
+                <span>Releases, deep dives and announcements from the Gradle team.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://newsletter.gradle.org" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Newsletter</span>
+                <span>A monthly roundup of Gradle news and releases.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" href="https://www.youtube.com/channel/UCvClhveoEjokKIuBAsSjEwQ" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">YouTube Channel</span>
+                <span>Free video tutorials, from first build to performance work.</span>
+              </span>
+            </a>
+            
+              
+            <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" data-utm-campaign="nav-events-and-webinars" href="https://develocity.ai/events/" itemprop="url">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16708f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg>
+
+              <span class="site-header__menu-text">
+                <span class="site-header__menu-title" itemprop="name">Events and Webinars</span>
+                <span>Upcoming talks, conferences and live sessions.</span>
+              </span>
+            </a>
+            
+            
+          </div>
+          
+        </li>
+        
+    
+        
+
+        
+        <li class="site-header__navigation-item site-header__menu-section site-header__menu-section--feature">
+          <button type="button" class="site-header__cta site-header__menu-button"
+              aria-expanded="false" aria-controls="develocity-menu">
+            Develocity® <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+
+          </button>
+          
+          <div id="develocity-menu" class="site-header__menu site-header__menu--feature site-header__menu--right" hidden>
+            <div class="site-header__menu-intro">
+              <img class="site-header__menu-intro-logo" src="https://gradle.org/assets/images/logos/develocity-logo-light.svg" alt="Develocity" width="190" height="36">
+              <p>The commercial platform from the team behind Gradle. Faster, healthier builds at company scale.</p>
+              
+              <a class="button-develocity" promo_location="Nav Bar Submenu Link" data-utm-campaign="nav-explore-develocity" href="https://develocity.ai">Explore Develocity →</a>
+              
+            </div>
+            <div class="site-header__menu-grid">
+              
+              <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" data-utm-campaign="nav-setup-cache" href="https://develocity.ai/product/setup-cache/" itemprop="url">
+                <span class="site-header__menu-text">
+                  <span class="site-header__menu-title" itemprop="name">Speed up CI builds</span>
+                  <span>Skip work that's already been done.</span>
+                  <span class="site-header__menu-cta">Setup Cache&nbsp;<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              
+              <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" data-utm-campaign="nav-develocity-agents" href="https://develocity.ai/product/develocity-agents/" itemprop="url">
+                <span class="site-header__menu-text">
+                  <span class="site-header__menu-title" itemprop="name">AI agents for build health</span>
+                  <span>Find the root cause, fix it, and keep it from coming back.</span>
+                  <span class="site-header__menu-cta">Develocity Agents&nbsp;<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              
+              <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" data-utm-campaign="nav-predictive-test-selection" href="https://develocity.ai/product/predictive-test-selection/" itemprop="url">
+                <span class="site-header__menu-text">
+                  <span class="site-header__menu-title" itemprop="name">Faster test feedback</span>
+                  <span>Run only the tests a change could break.</span>
+                  <span class="site-header__menu-cta">Predictive Test Selection&nbsp;<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              
+              <a class="site-header__menu-link" promo_location="Nav Bar Submenu Link" data-utm-campaign="nav-build-scan" href="https://develocity.ai/product/build-scan/" itemprop="url">
+                <span class="site-header__menu-text">
+                  <span class="site-header__menu-title" itemprop="name">Every build, searchable</span>
+                  <span>Build Scan for every build your team runs, flaky tests flagged.</span>
+                  <span class="site-header__menu-cta">Build Scan&nbsp;<span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+              
+            </div>
+          </div>
+          
+        </li>
+        
+    
+        
+
+        
+        <li class="site-header__navigation-item">
+          <a class="site-header__navigation-link site-header__navigation-icon" promo_location="Nav Bar Icon" href="https://github.com/gradle/gradle" aria-label="GitHub" itemprop="url">
+            <svg width="26" height="26" viewBox="0 0 98 96" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" fill="#24292f"/></svg>
+          </a>
+        </li>
+        
+    
+    </ul>
+    </div>
+
+  </nav>
+</header>
+
+    
+
+    <div class="site-layout__body">
+      <div class="layout">
+  <main class="layout__main">
+    <section id="introduction" class="u-text-center">
+  <div class="header-spacing section-content">
+    <div class="introduction-wrapper">
+      
+      <div class="badge-wrapper">
+        <a class="badge" promo_location="Hero Badge" data-utm-campaign="hero-badge" href="https://develocity.ai/product/setup-cache/" target="_blank">
+          <span class="badge-type">NEW</span>
+          <span class="badge-text">Setup Cache: Gradle's configuration phase, cached on CI</span>
+          <span aria-hidden="true">›</span>
+        </a>
+      </div>
+      
+      <div class="header">
+        <h1>
+          <span class="header-highlight-text">Gradle</span> accelerates developer productivity
+        </h1>
+        <p>
+          Gradle is the open source build system of choice for Java, Android, and Kotlin developers.
+          From mobile apps to microservices, from small startups to big enterprises, it helps teams deliver better software, faster.
+        </p>
+      </div>
+      <div class="call-to-action">
+        
+        <a class="call-to-action__button button button--cta" href="https://gradle.org/releases">Get Gradle 9.9.4</a>
+        <a class="call-to-action__text" href="https://docs.gradle.org/">Documentation</a>
+      </div>
+      <img class="hero-gradlephant" src="https://gradle.org/assets/images/homepage/gradlephant.svg" alt="" width="150" height="110">
+      <div class="trusted">
+        <h2 class="trusted__title">Trusted by millions of developers</h2>
+        <div class="trusted__logos">
+          <div class="trusted__track">
+            
+            <div class="trusted__set">
+              
+              <img src="https://gradle.org/assets/images/homepage/spring-white.svg" alt="Spring" width="182" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/adobe-white.svg" alt="Adobe" width="185" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/kotlin-white.svg" alt="Kotlin" width="178" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/linkedin-white.svg" alt="LinkedIn" width="154" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/kafka-white.svg" alt="Apache Kafka" width="125" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/micronaut-white.svg" alt="Micronaut" width="175" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/junit-white.svg" alt="JUnit" width="166" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/android-white.svg" alt="Android" width="168" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/hibernate-white.svg" alt="Hibernate" width="212" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/unity-white.svg" alt="Unity" width="147" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/elastic-white.svg" alt="Elastic" width="158" height="55">
+              
+            </div>
+            
+            <div class="trusted__set" aria-hidden="true">
+              
+              <img src="https://gradle.org/assets/images/homepage/spring-white.svg" alt="" width="182" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/adobe-white.svg" alt="" width="185" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/kotlin-white.svg" alt="" width="178" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/linkedin-white.svg" alt="" width="154" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/kafka-white.svg" alt="" width="125" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/micronaut-white.svg" alt="" width="175" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/junit-white.svg" alt="" width="166" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/android-white.svg" alt="" width="168" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/hibernate-white.svg" alt="" width="212" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/unity-white.svg" alt="" width="147" height="55">
+              
+              <img src="https://gradle.org/assets/images/homepage/elastic-white.svg" alt="" width="158" height="55">
+              
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why-gradle" class="u-text-center grayed">
+  <div class="why-gradle">
+    <div class="brand-section-header why-gradle__header">
+      <h2>Why Gradle?</h2>
+      <p>Speed that scales, builds you can trust, and the flexibility to automate any workflow, from a solo project to an enterprise monorepo.</p>
+    </div>
+    <div class="why-row">
+      <a class="why-card" href="https://gradle.org/about-us#comprehensibility">
+        <img src="https://gradle.org/assets/images/homepage/why/comprehensibility.svg" alt="" width="190" height="143">
+        <h3>Comprehensibility</h3>
+        <p>Expressive DSLs in Kotlin and Groovy make even the most complex build logic readable and maintainable.</p>
+      </a>
+      <a class="why-card" href="https://gradle.org/about-us#scalability">
+        <img src="https://gradle.org/assets/images/homepage/why/scalability.svg" alt="" width="190" height="143">
+        <h3>Scalability</h3>
+        <p>From solo projects to enterprise monorepos, build times stay proportional to change, not total project size.</p>
+      </a>
+      <a class="why-card" href="https://gradle.org/about-us#reliability">
+        <img src="https://gradle.org/assets/images/homepage/why/reliability.svg" alt="" width="190" height="143">
+        <h3>Reliability</h3>
+        <p>Reproducible outcomes, safe caching, dependable parallel execution. Your build results should never be surprising.</p>
+      </a>
+      <a class="why-card" href="https://gradle.org/about-us#adaptability">
+        <img src="https://gradle.org/assets/images/homepage/why/adaptability.svg" alt="" width="190" height="143">
+        <h3>Adaptability</h3>
+        <p>A rich plugin ecosystem lets teams automate any scenario, from build to deployment, exactly the way they need.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="users" class="u-text-center">
+  <div class="section-content">
+    <div class="header">
+      <h2>
+        Fast, Dependable, and Adaptable
+      </h2>
+      <h4>
+        Gradle delivers speed that scales, builds you can trust, and the flexibility to automate any workflow. 
+        It's no wonder millions of developers rely on Gradle to build their software.
+      </h4>
+    </div>
+    <div class="terminal">
+      <div class="terminal__head">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><polyline points="7 9 10 12 7 15"></polyline><line x1="12" y1="15" x2="16" y2="15"></line></svg>
+        Terminal
+      </div>
+      <pre class="terminal__body"><span class="terminal__prompt">$</span> <span class="terminal__cmd">./gradlew build --scan</span><span class="terminal__output is-visible">BUILD SUCCESSFUL</span><span class="terminal__output is-visible">Publishing Build Scan... https://scans.gradle.com/s/…</span></pre>
+    </div>
+    <script src="https://gradle.org/assets/js/terminal-typing-animation.js"></script>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="stats">
+    <div class="stat">
+      <span class="stat__value" data-count="100" data-suffix="M+">100M+</span>
+      <span class="stat__label">Gradle downloads per month</span>
+    </div>
+    <a class="stat stat--link" href="https://techcrunch.com/2017/04/07/tracking-the-explosive-growth-of-open-source-software/">
+      <span class="stat__value" data-count="20" data-prefix="Top ">Top 20</span>
+      <span class="stat__label">open source projects</span>
+    </a>
+    <a class="stat stat--link" href="https://blog.gradle.org/how-aws-powers-gradle-open-source">
+      <span class="stat__value" data-count="200" data-suffix="M+">200M+</span>
+      <span class="stat__label">Plugin Portal downloads per month</span>
+    </a>
+  </div>
+</section>
+
+<section id="for-teams">
+  <div class="brand-section-header teams-header">
+    <h2>Gradle for teams</h2>
+    <p>Keep older Gradle versions secure, and make every build faster and healthier.</p>
+  </div>
+  <div class="teams-panels">
+    <section class="teams-panel security-panel" aria-labelledby="security-panel-title">
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="teams-shield-fill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#209bc4"></stop>
+            <stop offset="1" stop-color="#4dc9c0"></stop>
+          </linearGradient>
+          <symbol id="teams-icon-yes" viewBox="0 0 40 44">
+            <path d="M20 2L4 8v12c0 10.5 6.8 18.6 16 22 9.2-3.4 16-11.5 16-22V8L20 2z" fill="url(#teams-shield-fill)"></path>
+            <path d="M12.5 22l5 5 10-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </symbol>
+          <symbol id="teams-icon-no" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="20" fill="#808080"></circle>
+            <path d="M14 14l12 12M26 14L14 26" stroke="#fff" stroke-width="3.2" stroke-linecap="round"></path>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="security-panel__copy">
+        <span class="security-panel__pill">Gradle Security Subscription</span>
+        <h3 id="security-panel-title">Is your Gradle version still getting security fixes?</h3>
+        <p>Open-source fixes only reach the latest minor of the current and previous major. Anything older is end-of-life software building what you ship to production.</p>
+        <div class="security-panel__actions">
+          <a class="brand-button-white" href="https://gradle.org/security-subscription">Learn more <span class="brand-button-white__arrow" aria-hidden="true">→</span></a>
+          <a class="brand-band__link" href="https://gradle.org/security-subscription/#contact">Talk to the Gradle team</a>
+        </div>
+      </div>
+      <div class="security-panel__aside">
+        <div class="coverage">
+          <div class="coverage__scroll">
+            <table class="coverage__table">
+              <caption class="sr-only">Security fix coverage by Gradle version</caption>
+              <thead>
+                <tr><th scope="col">Version</th><th scope="col">Open source</th><th scope="col">Subscription</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">9.9.4</th><td><span class="coverage-status"><svg class="coverage-status__icon" aria-hidden="true"><use href="#teams-icon-yes"></use></svg>Best-effort</span></td><td><span class="coverage-status"><svg class="coverage-status__icon" aria-hidden="true"><use href="#teams-icon-yes"></use></svg>Covered</span></td></tr>
+                <tr class="coverage__row--gain"><th scope="row">9.3.x &ndash; 9.8.x</th><td><span class="coverage-status"><svg class="coverage-status__icon coverage-status__icon--no" aria-hidden="true"><use href="#teams-icon-no"></use></svg>No fixes</span></td><td><span class="coverage-status"><svg class="coverage-status__icon" aria-hidden="true"><use href="#teams-icon-yes"></use></svg>Covered</span></td></tr>
+                <tr><th scope="row">8.14.9</th><td><span class="coverage-status"><svg class="coverage-status__icon" aria-hidden="true"><use href="#teams-icon-yes"></use></svg>Best-effort</span></td><td><span class="coverage-status"><svg class="coverage-status__icon" aria-hidden="true"><use href="#teams-icon-yes"></use></svg>Covered</span></td></tr>
+                <tr class="coverage__row--gain"><th scope="row">7.6.6</th><td><span class="coverage-status"><svg class="coverage-status__icon coverage-status__icon--no" aria-hidden="true"><use href="#teams-icon-no"></use></svg>No fixes</span></td><td><span class="coverage-status"><svg class="coverage-status__icon" aria-hidden="true"><use href="#teams-icon-yes"></use></svg>Covered</span></td></tr>
+                <tr><th scope="row">Anything older</th><td><span class="coverage-status"><svg class="coverage-status__icon coverage-status__icon--no" aria-hidden="true"><use href="#teams-icon-no"></use></svg>No fixes</span></td><td><a href="https://gradle.org/security-subscription/#contact">Contact us →</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <ul class="teams-bubbles" aria-label="What the subscription includes">
+          <li class="teams-bubble"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg><span>Critical fixes in 7 days, high in 30, under contract.</span></li>
+          <li class="teams-bubble"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg><span>Coverage for versions past open-source end of life.</span></li>
+          <li class="teams-bubble"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg><span>Early, embargoed notice of new vulnerabilities.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="teams-panel dv-panel" aria-labelledby="dv-panel-title">
+      <div class="dv-panel__header">
+        <div class="dv-panel__intro">
+          <h3 id="dv-panel-title">Faster CI. Healthier builds.</h3>
+          <p>Develocity uses data from every build your team runs to make them faster and keep them healthy.</p>
+        </div>
+        <img class="dv-panel__logo" src="https://gradle.org/assets/images/logos/develocity-logo-light.svg" alt="Develocity" width="803" height="152">
+      </div>
+      <div class="dv-cards">
+        <a class="dv-card dv-card--setup-cache" data-utm-campaign="home-setup-cache" href="https://develocity.ai/product/setup-cache/">
+          <span class="dv-card__media">
+            <span class="dv-card__shot"><img src="https://gradle.org/assets/images/homepage/develocity/card1-setup-cache-product.webp" alt="Build Scan performance view highlighting configuration time" width="800" height="313" loading="lazy"></span>
+          </span>
+          <span class="dv-card__body">
+            <span class="dv-card__problem">Cold CI agents?</span>
+            <b class="dv-card__name">Setup Cache</b>
+            <span>Restores Gradle's configuration phase on every ephemeral agent. No build-script changes.</span>
+            <span class="dv-card__cta">Setup Cache&nbsp;<span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="dv-card dv-card--universal-cache" data-utm-campaign="home-universal-cache" href="https://develocity.ai/product/universal-cache/">
+          <span class="dv-card__media">
+            <span class="dv-card__shot"><img src="https://gradle.org/assets/images/homepage/develocity/card2-universal-cache-product.webp" alt="GitHub Actions run with the Set up Develocity Universal Cache step succeeding" width="800" height="343" loading="lazy"></span>
+          </span>
+          <span class="dv-card__body">
+            <span class="dv-card__problem">Rebuilding the same work?</span>
+            <b class="dv-card__name">Universal Cache</b>
+            <span>Caches dependencies, setup and task outputs across CI and local builds.</span>
+            <span class="dv-card__cta">Universal Cache&nbsp;<span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="dv-card dv-card--develocity-agents" data-utm-campaign="home-develocity-agents" href="https://develocity.ai/product/develocity-agents/">
+          <span class="dv-card__media">
+            <span class="dv-card__shot"><img src="https://gradle.org/assets/images/homepage/develocity/card3-agents-product.webp" alt="Build Caching Optimizer report: 3 issues found, 3 fixed, build time 1m10s to 12.4s" width="800" height="319" loading="lazy"></span>
+          </span>
+          <span class="dv-card__body">
+            <span class="dv-card__problem">Failures piling up?</span>
+            <b class="dv-card__name">Develocity Agents</b>
+            <span>AI agents find the root cause across every build, fix it, and keep it from coming back.</span>
+            <span class="dv-card__cta">Develocity Agents&nbsp;<span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="dv-panel__footer">
+        <a class="button-develocity" data-utm-campaign="home-explore-develocity" href="https://develocity.ai">Explore Develocity →</a>
+        <a class="dv-panel__link" data-utm-campaign="home-trial" href="https://develocity.ai/trial/">Start a free trial</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section id="news">
+  <div class="news">
+    <div class="brand-section-header news__header">
+      <h2>What's new in Gradle</h2>
+      <div class="news__controls">
+        <button type="button" class="news__button" data-direction="-1" aria-label="Previous news" aria-controls="news-track" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+        </button>
+        <button type="button" class="news__button" data-direction="1" aria-label="Next news" aria-controls="news-track">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="news__viewport">
+      <div class="news__track" id="news-track">
+        
+          
+        <article class="news-card">
+          <a class="news-card__image" href="https://blog.gradle.org/lets-talk-about-black-october" aria-hidden="true" tabindex="-1">
+            <img src="https://gradle.org/assets/images/homepage/carousel/blog-black-october.webp" alt="Let's talk about Black October: a calendar with October 19 to 22 highlighted" width="960" height="540" loading="lazy">
+          </a>
+          <span class="news-card__tag">BLOG</span>
+          <h3>Let's Talk About Black October</h3>
+          <p>October 2026 showed that finding vulnerabilities is now cheap and shipping fixes is the hard part.
+Here's what Black October meant for Gradle builds, where we were exposed, and what to check this week.
+</p>
+          <a class="news-card__button" promo_location="News Card" href="https://blog.gradle.org/lets-talk-about-black-october">Learn more</a>
+        </article>
+        
+          
+        <article class="news-card">
+          <a class="news-card__image" href="https://docs.gradle.org/9.9.4/release-notes.html" aria-hidden="true" tabindex="-1">
+            <img src="https://gradle.org/assets/images/homepage/carousel/gradle-new-release.webp" alt="Gradle Build Tool new release" width="960" height="540" loading="lazy">
+          </a>
+          <span class="news-card__tag">RELEASE</span>
+          <h3>What's new in Gradle 9.9.4?</h3>
+          <p>Fixes regressions from Gradle 9.9.2, itself a security release. Upgrade recommended.
+Kotlin DSL script recompilation is now up to 65% faster in large builds.
+</p>
+          <a class="news-card__button" promo_location="News Card" href="https://docs.gradle.org/9.9.4/release-notes.html">Release notes</a>
+        </article>
+        
+          
+        <article class="news-card">
+          <a class="news-card__image" href="https://blog.gradle.org/side-quest-removing-ant" aria-hidden="true" tabindex="-1">
+            <img src="https://gradle.org/assets/images/homepage/carousel/blog-removing-ant.webp" alt="Side Quest: Removing Ant, with gradle --version output and the Ant line struck through" width="960" height="540" loading="lazy">
+          </a>
+          <span class="news-card__tag">BLOG</span>
+          <h3>Side Quest: How Gradle Is Removing Ant</h3>
+          <p>Gradle 9.9.0 deprecates the built-in Ant integration, and Gradle 10 removes it.
+Here's why we're doing it and how to migrate your build.
+</p>
+          <a class="news-card__button" promo_location="News Card" href="https://blog.gradle.org/side-quest-removing-ant">Learn more</a>
+        </article>
+        
+          
+        <article class="news-card">
+          <a class="news-card__image" href="https://www.youtube.com/@DevelocityAI" aria-hidden="true" tabindex="-1">
+            <img src="https://gradle.org/assets/images/homepage/carousel/youtube-training.jpg" alt="Dependency Management Course, Chapter 4: Version Conflict Resolution" width="960" height="540" loading="lazy">
+          </a>
+          <span class="news-card__tag">LEARN</span>
+          <h3>Free Gradle tutorials on YouTube</h3>
+          <p>Master your build logic with free video tutorials covering Gradle
+and Develocity, from first build to advanced performance work.
+</p>
+          <a class="news-card__button" promo_location="News Card" href="https://www.youtube.com/@DevelocityAI">Learn more</a>
+        </article>
+        
+          
+        <article class="news-card">
+          <a class="news-card__image" href="https://blog.gradle.org/introducing-gradle-skills" aria-hidden="true" tabindex="-1">
+            <img src="https://gradle.org/assets/images/homepage/carousel/blog-gradle-skills.webp" alt="Agentic Gradle Plugin 1.0.0, with the gradle-best-practices and gradle-wrapper-upgrade skills" width="960" height="540" loading="lazy">
+          </a>
+          <span class="news-card__tag">BLOG</span>
+          <h3>Agent Skills for Gradle Best Practices and Wrapper Upgrades</h3>
+          <p>Agentic Gradle Plugin 1.0.0 is available and includes skills for Gradle best practices and wrapper upgrades.
+</p>
+          <a class="news-card__button" promo_location="News Card" href="https://blog.gradle.org/introducing-gradle-skills">Learn more</a>
+        </article>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quotes" aria-label="Customer quotes">
+  <div class="quotes">
+    <div class="quotes__viewport">
+      <div class="quotes__track">
+        
+        
+        
+        <figure class="quote">
+          <span class="quote__logo" role="img" aria-label="GitHub"><svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.07-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.15 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg>
+GitHub</span>
+          <blockquote>“Gradle is one of the most used build tools among GitHub users,
+and we are excited to collaborate with them to improve supply chain security
+for the Gradle community.”</blockquote>
+          <figcaption><span class="quote__name">Jon Janego</span><span>Senior Product Manager at GitHub</span></figcaption>
+          <a class="quote__link" data-utm-campaign="home-quote-github" href="https://blog.gradle.org/gradle-github-partnership-supply-chain-security">Read more</a>
+        </figure>
+        
+        
+        <figure class="quote">
+          <span class="quote__logo" role="img" aria-label="Netflix"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m5.398 0 8.348 23.602c2.346.059 4.856.398 4.856.398L10.113 0H5.398zm8.489 0v9.172l4.715 13.33V0h-4.715zM5.398 1.5V24c1.873-.225 2.81-.312 4.715-.398V14.83L5.398 1.5z"></path></svg>
+Netflix</span>
+          <blockquote>“Gradle has been an integral part of our JVM tooling for the last 10 years. We leverage Gradle for more than 4,500 JVM based projects and we have benefited from all the outstanding work in dependency management, parallelization and work avoidance in order to deliver a delightful developer experience for Netflix engineers.”</blockquote>
+          <figcaption><span class="quote__name">Aubrey Chipman and Roberto Perez Alcolea</span><span>JVM Ecosystem Team, Netflix</span></figcaption>
+          <a class="quote__link" data-utm-campaign="home-quote-netflix" href="https://develocity.ai/customers/story/netflix/">Read more</a>
+        </figure>
+        
+      </div>
+    </div>
+    <div class="quotes__bars">
+      <button type="button" class="quotes__control" aria-label="Show the GitHub quote" hidden><span class="quotes__bar"></span></button><button type="button" class="quotes__control" aria-label="Show the Netflix quote" hidden><span class="quotes__bar"></span></button>
+    </div>
+  </div>
+</section>
+
+<section id="ide-integration">
+  <div class="ide-panel">
+    <div class="ide-grid">
+      <div class="ide-grid__title">
+        <h2>Works in the IDE of your choice</h2>
+      </div>
+      <div class="ide-grid__intro">
+        <p>Import, sync and run your build from the editor you already use. Then, <a href="https://docs.gradle.org/current/userguide/isolated_projects.html">turn on Isolated Projects</a> to configure projects in parallel and sync large builds even faster.</p>
+      </div>
+      
+      <a class="ide-tile" href="https://docs.gradle.org/current/userguide/gradle_ides.html#android_studio">
+        <img src="https://gradle.org/assets/images/homepage/ides/android-studio.svg" alt="" width="96" height="96" loading="lazy">
+        <span>Android Studio</span>
+      </a>
+      
+      <a class="ide-tile" href="https://docs.gradle.org/current/userguide/gradle_ides.html#intellij_idea">
+        <img src="https://gradle.org/assets/images/homepage/ides/intellij-idea.svg" alt="" width="96" height="96" loading="lazy">
+        <span>IntelliJ IDEA</span>
+      </a>
+      
+      <a class="ide-tile" href="https://docs.gradle.org/current/userguide/gradle_ides.html#eclipse">
+        <img src="https://gradle.org/assets/images/homepage/ides/eclipse-buildship.svg" alt="" width="96" height="96" loading="lazy">
+        <span>Eclipse Buildship</span>
+      </a>
+      
+      <a class="ide-tile" href="https://docs.gradle.org/current/userguide/gradle_ides.html#netbeans">
+        <img src="https://gradle.org/assets/images/homepage/ides/apache-netbeans.svg" alt="" width="96" height="96" loading="lazy">
+        <span>Apache NetBeans</span>
+      </a>
+      
+      <a class="ide-tile" href="https://docs.gradle.org/current/userguide/gradle_ides.html#visual_studio_code">
+        <img src="https://gradle.org/assets/images/homepage/ides/vscode.svg" alt="" width="96" height="96" loading="lazy">
+        <span>Visual Studio Code</span>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<section id="newsletter" class="newsletter-band">
+  <div class="newsletter-band__inner">
+    <h2>Join 100,000+ <br>Gradle newsletter subscribers.</h2>
+    <div class="newsletter-band__form">
+      <iframe id="newsletter-form-frame" class="newsletter-form" title="Newsletter signup"
+              src="https://go.gradle.com/l/68052/2018-10-10/bkvm3b">
+      </iframe>
+      <p class="newsletter-band__legal">
+        See our <a href="https://develocity.ai/legal/terms-of-service/">Terms</a> and <a href="https://develocity.ai/legal/privacy/">Privacy Policy</a>. You can unsubscribe at any time.
+      </p>
+    </div>
+
+    <script>
+      var iframe = document.querySelector("iframe");
+
+      // Append query params for automated Pardot source tracking
+      if (window && window.location && window.location.search) {
+        iframe.src += window.location.search;
+      }
+      // The current Pardot template (pardot-layout-templates/newsletter-subscribe-form) reports
+      // its height; is-sized then lets it fill the column. The older template never reports,
+      // so it keeps the fixed sizing in _sass/_layout.scss.
+      window.addEventListener("message", function(e) {
+        if (e.source !== iframe.contentWindow || isNaN(e.data)) {
+          return;
+        }
+        iframe.style.height = e.data + "px";
+        iframe.classList.add("is-sized");
+      });
+
+      // Focus moving into the cross-origin form blurs this window and makes the iframe the
+      // active element. Grow the iframe then, so the reCAPTCHA and errors it reveals fit.
+      window.addEventListener("blur", function() {
+        setTimeout(function() {
+          if (document.activeElement === iframe) {
+            iframe.classList.add("is-active");
+          }
+        }, 0);
+      });
+
+      // Fathom: the Pardot iframe is cross-origin, so we can't observe the
+      // submit directly. A "load" event after the initial render means the
+      // form navigated, i.e. was submitted.
+      var newsletterFrameLoads = 0;
+      iframe.addEventListener("load", function() {
+        newsletterFrameLoads++;
+        if (newsletterFrameLoads > 1 && window.fathom && typeof window.fathom.trackEvent === "function") {
+          window.fathom.trackEvent("Newsletter signup from " + window.location.hostname.replace(/^www\./, ""));
+        }
+      });
+      /*
+       * Replace the iframe with an error message if for any reason the URL of the Pardot form
+       * is blocked. For example, Firefox blocks this URL in a Private Window when "Tracking
+       * Protection in Private Windows" is enabled.
+       */
+
+      fetch(iframe.src, {
+        method: "get",
+        mode: "no-cors"
+      }).catch(function() {
+        var newsletterSection = document.getElementById("newsletter");
+        newsletterSection.parentElement.removeChild(newsletterSection);
+        track('Error', 'Logged', 'Pardot Newsletter iFrame');
+      });
+    </script>
+  </div>
+</section>
+
+  </main>
+</div>
+
+    </div>
+
+    <footer class="site-layout__footer site-footer" itemscope itemtype="https://schema.org/WPFooter">    
+      <div class="cookie-consent-holder">
+      </div>  
+      <div class="site-footer__inner">
+        <div class="site-footer__row">
+          <a class="site-footer__logo" href="https://gradle.org/"><img src="https://gradle.org/assets/images/logos/gradle-logo-light.svg" alt="Gradle" width="127" height="26"></a>
+          <nav class="site-footer__links" aria-label="Footer">
+            
+            <a data-utm-campaign="footer-develocity" href="https://develocity.ai/">Develocity</a>
+            
+            <a data-utm-campaign="footer-careers" href="https://develocity.ai/careers/">Careers</a>
+            
+            <a data-utm-campaign="footer-privacy" href="https://develocity.ai/legal/privacy/">Privacy</a>
+            
+            <a data-utm-campaign="footer-terms-of-service" href="https://develocity.ai/legal/terms-of-service/">Terms of Service</a>
+            
+            <a href="https://gradle.org/contact">Contact</a>
+            
+          </nav>
+        </div>
+        <p class="site-footer__legal">
+          &copy; <time datetime="2026-12-10T23:56:34+00:00">2026</time> Gradle, Inc.
+          Gradle®, Develocity®, Build Scan®, and the Gradlephant logo are registered trademarks of Gradle, Inc.
+          "Gradle" means "Gradle Build Tool" and does not reference Gradle, Inc. and/or its subsidiaries.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://gradle.org/assets/js/site-header.js"></script>
+    
+    <script src="https://gradle.org/assets/js/quote-slider.js"></script>
+    
+    <script src="https://gradle.org/assets/js/why-gradle-fan.js"></script>
+    
+    <script src="https://gradle.org/assets/js/stats-count-up.js"></script>
+    
+    <script src="https://gradle.org/assets/js/news-carousel.js"></script>
+    
+    
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Gradle",
+      "url": "https://gradle.org",
+      "logo": "https://gradle.org/assets/images/gradle-knowledge-graph-logo.png?20170228",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Gradle, Inc.",
+        "url": "https://develocity.ai/"
+      },
+      "sameAs": [
+        "https://www.wikidata.org/entity/Q965596",
+        "https://twitter.com/gradle",
+        "https://www.linkedin.com/company/gradle/",
+        "https://www.youtube.com/channel/UCvClhveoEjokKIuBAsSjEwQ"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Gradle",
+      "url": "https://gradle.org"
+    }
+    </script>
+
+  </body>
+</html>
