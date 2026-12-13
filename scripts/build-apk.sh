@@ -29,6 +29,7 @@ WINEX11_SO="$ROOT_DIR/out/wine-android-arm64/arm64-v8a/lib/wine/aarch64-unix/win
 FEX_EC_DLL="$ROOT_DIR/out/fex/libarm64ecfex.dll"
 FEX_WOW_DLL="$ROOT_DIR/out/fex/libwow64fex.dll"
 VULKAN_SHIM_SO="$ROOT_DIR/out/vulkan/libvulkan.so"
+AUDIO_SO="$ROOT_DIR/out/audio/wineoss.so"
 DXVK_D3D11="$ROOT_DIR/out/dxvk/x64/d3d11.dll"
 PKG_SCRIPT="$ROOT_DIR/scripts/package-wine.sh"
 HAS_WINE_DIST=0
@@ -39,6 +40,7 @@ if [[ ! -f "$TARBALL" ]] || { [[ "$HAS_WINE_DIST" -eq 1 ]] && {
     [[ -f "$FEX_EC_DLL" && "$FEX_EC_DLL" -nt "$TARBALL" ]] ||
     [[ -f "$FEX_WOW_DLL" && "$FEX_WOW_DLL" -nt "$TARBALL" ]] ||
     [[ -f "$VULKAN_SHIM_SO" && "$VULKAN_SHIM_SO" -nt "$TARBALL" ]] ||
+    [[ -f "$AUDIO_SO" && "$AUDIO_SO" -nt "$TARBALL" ]] ||
     [[ -f "$DXVK_D3D11" && "$DXVK_D3D11" -nt "$TARBALL" ]] ||
     [[ "$PKG_SCRIPT" -nt "$TARBALL" ]]; }; }; then
     echo "=== Packaging updated Wine runtime ==="

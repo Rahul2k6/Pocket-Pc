@@ -1,0 +1,15 @@
+--- a/dlls/ntdll/unix/server.c
++++ b/dlls/ntdll/unix/server.c
+@@ -1680,5 +1680,12 @@
+ void process_exit_wrapper( int status )
+ {
+     close( fd_socket );
++#ifdef __ANDROID__
++    /* Avoid Android system C++ .fini_array CFI destructors (e.g. audio/binder
++     * singletons) racing or faulting after Wine has torn down process state. */
++    fflush( NULL );
++    _exit( status );
++#else
+     exit( status );
++#endif
+ }

@@ -6,6 +6,7 @@ DIST_DIR="$ROOT_DIR/out/wine-android-arm64"
 DEPS_DIR="$ROOT_DIR/out/ndk-deps"
 FEX_DIR="$ROOT_DIR/out/fex"
 VULKAN_DIR="$ROOT_DIR/out/vulkan"
+AUDIO_DIR="$ROOT_DIR/out/audio"
 DXVK_DIR="$ROOT_DIR/out/dxvk"
 STAGE_DIR="$ROOT_DIR/build/wine-staged"
 ASSET_DIR="$ROOT_DIR/app/src/main/assets"
@@ -47,6 +48,12 @@ if [[ -f "$VULKAN_DIR/libvulkan.so" ]]; then
     echo "=== Bundling Android X11 Vulkan WSI shim ==="
     mkdir -p "$STAGE_DIR/arm64-v8a/lib"
     cp -f "$VULKAN_DIR/libvulkan.so" "$STAGE_DIR/arm64-v8a/lib/libvulkan.so"
+fi
+
+if [[ -f "$AUDIO_DIR/wineoss.so" ]]; then
+    echo "=== Bundling Android AAudio Wine driver ==="
+    mkdir -p "$STAGE_DIR/arm64-v8a/lib/wine/aarch64-unix"
+    cp -f "$AUDIO_DIR/wineoss.so" "$STAGE_DIR/arm64-v8a/lib/wine/aarch64-unix/wineoss.so"
 fi
 
 # Drop static/import libs (not used at runtime), keep share/wine/winmd (needed by wine.inf)
