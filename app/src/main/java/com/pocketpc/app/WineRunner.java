@@ -176,6 +176,7 @@ public final class WineRunner {
         ensureDir(prefixDir);
         ensureDir(homeDir);
         ensureDir(tmpDir);
+        installDxvkIntoPrefix(listener);
 
         File binDir = new File(wineRoot, "arm64-v8a/bin");
         File wineBin = new File(binDir, "wine");
@@ -210,6 +211,8 @@ public final class WineRunner {
         env.put("LANG", "en_US.UTF-8");
         env.put("WINEDEBUG", (wineDebug == null || wineDebug.isEmpty()) ? "-all" : wineDebug);
         env.put("DISPLAY", getX11SocketFile().getAbsolutePath());
+        env.put("WINEDLLOVERRIDES", "d3d11,dxgi,d3d10core,d3d9,d3d8=n,b");
+        env.put("DXVK_HUD", "devinfo,fps");
 
         try {
             Process proc = pb.start();
@@ -226,6 +229,56 @@ public final class WineRunner {
             outLog.delete();
             listener.onLog("ERROR running Wine: " + e.getClass().getSimpleName() + ": " + e.getMessage());
             listener.onFinished(-1);
+        }
+    }
+
+    private void installDxvkIntoPrefix(OutputListener listener) {
+        File dxvkX64 = new File(wineRoot, "share/dxvk/x64");
+        File dxvkX32 = new File(wineRoot, "share/dxvk/x32");
+        if (!dxvkX64.isDirectory() && !dxvkX32.isDirectory()) {
+            return;
+        }
+        String expected = readSmallFile(new File(wineRoot, MARKER_NAME));
+        File marker = new File(prefixDir, ".dxvk_ts");
+        if (marker.exists() && expected.equals(readSmallFile(marker))) {
+            return;
+        }
+        try {
+            File sys32 = new File(prefixDir, "drive_c/windows/system32");
+            File syswow = new File(prefixDir, "drive_c/windows/syswow64");
+            copyDllDir(dxvkX64, sys32);
+            copyDllDir(dxvkX32, syswow);
+            try (FileOutputStream fos = new FileOutputStream(marker)) {
+                fos.write(expected.getBytes(StandardCharsets.UTF_8));
+            }
+            listener.onLog("Installed DXVK DLLs into wineprefix.");
+        } catch (IOException e) {
+            listener.onLog("WARNING: failed to install DXVK DLLs: " + e.getMessage());
+        }
+    }
+
+    private static void copyDllDir(File srcDir, File dstDir) throws IOException {
+        if (!srcDir.isDirectory()) {
+            return;
+        }
+        ensureDir(dstDir);
+        File[] files = srcDir.listFiles();
+        if (files == null) {
+            return;
+        }
+        byte[] buf = new byte[16384];
+        for (File src : files) {
+            if (!src.isFile()) {
+                continue;
+            }
+            File dst = new File(dstDir, src.getName());
+            try (FileInputStream in = new FileInputStream(src);
+                 FileOutputStream out = new FileOutputStream(dst)) {
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                }
+            }
         }
     }
 

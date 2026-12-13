@@ -4,6 +4,9 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_DIR="$ROOT_DIR/out/wine-android-arm64"
 DEPS_DIR="$ROOT_DIR/out/ndk-deps"
+FEX_DIR="$ROOT_DIR/out/fex"
+VULKAN_DIR="$ROOT_DIR/out/vulkan"
+DXVK_DIR="$ROOT_DIR/out/dxvk"
 STAGE_DIR="$ROOT_DIR/build/wine-staged"
 ASSET_DIR="$ROOT_DIR/app/src/main/assets"
 OUT_TARBALL="$ASSET_DIR/wine-arm64.tgz"
@@ -40,6 +43,12 @@ if [[ -d "$DEPS_DIR/lib" ]]; then
     cp -a "$DEPS_DIR/lib/"*.so "$STAGE_DIR/arm64-v8a/lib/"
 fi
 
+if [[ -f "$VULKAN_DIR/libvulkan.so" ]]; then
+    echo "=== Bundling Android X11 Vulkan WSI shim ==="
+    mkdir -p "$STAGE_DIR/arm64-v8a/lib"
+    cp -f "$VULKAN_DIR/libvulkan.so" "$STAGE_DIR/arm64-v8a/lib/libvulkan.so"
+fi
+
 # Drop static/import libs (not used at runtime), keep share/wine/winmd (needed by wine.inf)
 find "$STAGE_DIR/arm64-v8a/lib/wine" -maxdepth 2 -name '*.a' -delete
 
@@ -58,6 +67,23 @@ fi
 if [[ -d "$STAGE_DIR/arm64-v8a/lib/wine/i386-windows" && -x "$PE_STRIP_I686" ]]; then
     find "$STAGE_DIR/arm64-v8a/lib/wine/i386-windows" \
         -type f ! -type l -exec "$PE_STRIP_I686" --strip-debug {} +
+fi
+
+if [[ -f "$FEX_DIR/libarm64ecfex.dll" && -f "$FEX_DIR/libwow64fex.dll" ]]; then
+    echo "=== Bundling FEX-Emu x86/x86_64 emulation DLLs ==="
+    cp -f "$FEX_DIR/libarm64ecfex.dll" "$FEX_DIR/libwow64fex.dll" \
+        "$STAGE_DIR/arm64-v8a/lib/wine/aarch64-windows/"
+    sed -i \
+        -e 's|HKLM,Software\\Microsoft\\Wow64\\amd64,,[0-9]*,"xtajit64\.dll"|HKLM,Software\\Microsoft\\Wow64\\amd64,,0,"libarm64ecfex.dll"|' \
+        -e 's|HKLM,Software\\Microsoft\\Wow64\\x86,,[0-9]*,"xtajit\.dll"|HKLM,Software\\Microsoft\\Wow64\\x86,,0,"libwow64fex.dll"|' \
+        "$STAGE_DIR/share/wine/wine.inf"
+fi
+
+if [[ -d "$DXVK_DIR/x64" && -d "$DXVK_DIR/x32" ]]; then
+    echo "=== Bundling DXVK DirectX -> Vulkan DLLs ==="
+    mkdir -p "$STAGE_DIR/share/dxvk/x64" "$STAGE_DIR/share/dxvk/x32"
+    cp -f "$DXVK_DIR/x64/"*.dll "$STAGE_DIR/share/dxvk/x64/"
+    cp -f "$DXVK_DIR/x32/"*.dll "$STAGE_DIR/share/dxvk/x32/"
 fi
 
 echo "Staged size:"
