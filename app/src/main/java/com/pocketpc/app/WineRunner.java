@@ -2,9 +2,11 @@ package com.pocketpc.app;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
+import android.os.Environment;
 import android.system.ErrnoException;
 import android.system.Os;
 
@@ -41,6 +43,8 @@ public final class WineRunner {
     private final File prefixDir;
     private final File homeDir;
     private final File tmpDir;
+    private volatile boolean gpuSaverEnabled = true;
+    private volatile Process activeProcess;
 
     public WineRunner(Context context) {
         this.appContext = context.getApplicationContext();
@@ -66,6 +70,64 @@ public final class WineRunner {
 
     public File getTmpDir() {
         return tmpDir;
+    }
+
+    public void setGpuSaverEnabled(boolean enabled) {
+        this.gpuSaverEnabled = enabled;
+    }
+
+    /**
+     * Configures Termux:X11 display resolution, landscape orientation, fullscreen,
+     * and GPU texture filtering so games render at phone-friendly internal resolutions
+     * and upscale smoothly on display hardware.
+     */
+    public void applyDisplayProfile(String resolution, boolean stretch) {
+        SharedPreferences prefs = appContext.getSharedPreferences(
+                appContext.getPackageName() + "_preferences", Context.MODE_PRIVATE);
+        SharedPreferences.Editor ed = prefs.edit();
+        boolean isNative = (resolution == null || resolution.isEmpty() || "native".equals(resolution));
+        if (isNative) {
+            ed.putString("displayResolutionMode", "native");
+            ed.putString("forceOrientation", "auto");
+            ed.putBoolean("fullscreen", false);
+            ed.putBoolean("hideCutout", false);
+            ed.putBoolean("adjustResolution", false);
+            ed.putBoolean("displayStretch", false);
+            ed.putBoolean("showAdditionalKbd", true);
+        } else {
+            ed.putString("displayResolutionMode", "custom");
+            ed.putString("displayResolutionCustom", resolution);
+            ed.putString("forceOrientation", "landscape");
+            ed.putBoolean("fullscreen", true);
+            ed.putBoolean("hideCutout", true);
+            ed.putBoolean("adjustResolution", false);
+            ed.putBoolean("displayStretch", stretch);
+            ed.putString("displayFilteringMode", "bilinear");
+            ed.putBoolean("showAdditionalKbd", false);
+        }
+        ed.commit();
+    }
+
+    private File writeDxvkPerformanceConfig() {
+        File conf = new File(tmpDir, "pocketpc_dxvk.conf");
+        if (!gpuSaverEnabled) {
+            if (conf.exists()) {
+                conf.delete();
+            }
+            return null;
+        }
+        String content = ""
+                + "d3d11.disableMsaa = True\n"
+                + "d3d11.samplerAnisotropy = 1\n"
+                + "d3d11.samplerLodBias = 0.5\n"
+                + "d3d11.maxTessFactor = 8\n"
+                + "dxgi.tearFree = False\n";
+        try (FileOutputStream fos = new FileOutputStream(conf)) {
+            fos.write(content.getBytes(StandardCharsets.UTF_8));
+            return conf;
+        } catch (IOException ignored) {
+            return null;
+        }
     }
 
     public File getXkbDir() {
@@ -158,6 +220,10 @@ public final class WineRunner {
     }
 
     public void runWine(List<String> args, String wineDebug, boolean withX11, OutputListener listener) {
+        runWine(args, null, wineDebug, withX11, listener);
+    }
+
+    public void runWine(List<String> args, File workingDir, String wineDebug, boolean withX11, OutputListener listener) {
         if (withX11) {
             if (!ensureX11Started(listener)) {
                 listener.onFinished(-1);
@@ -176,6 +242,7 @@ public final class WineRunner {
         ensureDir(prefixDir);
         ensureDir(homeDir);
         ensureDir(tmpDir);
+        ensureExternalDriveMapped();
         installDxvkIntoPrefix(listener);
 
         File binDir = new File(wineRoot, "arm64-v8a/bin");
@@ -194,7 +261,8 @@ public final class WineRunner {
 
         File outLog = new File(tmpDir, "cmd_output_" + System.currentTimeMillis() + ".log");
         ProcessBuilder pb = new ProcessBuilder(command);
-        pb.directory(homeDir);
+        File effectiveDir = (workingDir != null && workingDir.isDirectory()) ? workingDir : homeDir;
+        pb.directory(effectiveDir);
         pb.redirectErrorStream(true);
         pb.redirectOutput(outLog);
 
@@ -213,9 +281,16 @@ public final class WineRunner {
         env.put("DISPLAY", getX11SocketFile().getAbsolutePath());
         env.put("WINEDLLOVERRIDES", "d3d11,dxgi,d3d10core,d3d9,d3d8=n,b");
         env.put("DXVK_HUD", "devinfo,fps");
+        File dxvkConf = writeDxvkPerformanceConfig();
+        if (dxvkConf != null) {
+            env.put("DXVK_CONFIG_FILE", dxvkConf.getAbsolutePath());
+        } else {
+            env.remove("DXVK_CONFIG_FILE");
+        }
 
         try {
             Process proc = pb.start();
+            activeProcess = proc;
             final boolean[] done = {false};
             Thread tailThread = new Thread(() -> tailLogFile(outLog, done, listener));
             tailThread.start();
@@ -224,12 +299,61 @@ public final class WineRunner {
             done[0] = true;
             tailThread.join(1000);
             outLog.delete();
+            ensureExternalDriveMapped();
             listener.onFinished(code);
         } catch (Exception e) {
             outLog.delete();
             listener.onLog("ERROR running Wine: " + e.getClass().getSimpleName() + ": " + e.getMessage());
             listener.onFinished(-1);
+        } finally {
+            activeProcess = null;
         }
+    }
+
+    private void ensureExternalDriveMapped() {
+        File extRoot = Environment.getExternalStorageDirectory();
+        if (extRoot == null) {
+            return;
+        }
+        File dosDevices = new File(prefixDir, "dosdevices");
+        if (!dosDevices.isDirectory()) {
+            return;
+        }
+        File driveD = new File(dosDevices, "d:");
+        String target = extRoot.getAbsolutePath();
+        try {
+            Os.lstat(driveD.getAbsolutePath());
+            return;
+        } catch (ErrnoException ignored) {
+        }
+        try {
+            Os.symlink(target, driveD.getAbsolutePath());
+        } catch (ErrnoException ignored) {
+        }
+    }
+
+    public String toWinePath(File hostFile) {
+        if (hostFile == null) {
+            return "";
+        }
+        ensureExternalDriveMapped();
+        File driveD = new File(prefixDir, "dosdevices/d:");
+        String abs = hostFile.getAbsolutePath();
+        File extRoot = Environment.getExternalStorageDirectory();
+        if (extRoot != null) {
+            try {
+                Os.lstat(driveD.getAbsolutePath());
+                String extPath = extRoot.getAbsolutePath();
+                if (abs.equals(extPath)) {
+                    return "D:\\";
+                }
+                if (abs.startsWith(extPath + "/")) {
+                    return "D:\\" + abs.substring(extPath.length() + 1).replace('/', '\\');
+                }
+            } catch (ErrnoException ignored) {
+            }
+        }
+        return abs;
     }
 
     private void installDxvkIntoPrefix(OutputListener listener) {
@@ -283,6 +407,10 @@ public final class WineRunner {
     }
 
     public void killServer(OutputListener listener) {
+        Process running = activeProcess;
+        if (running != null) {
+            running.destroyForcibly();
+        }
         File wineServer = new File(wineRoot, "arm64-v8a/bin/wineserver");
         if (!wineServer.canExecute()) {
             listener.onLog("wineserver not extracted yet.");
